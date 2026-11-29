@@ -55,4 +55,4 @@ Run by hand before launch on the live URL (Chrome DevTools → Lighthouse, mobil
 | 3D Visualizer | 58† | 100 | 0† | 100 | 2.0 s |
 
 \* My Selection is deliberately `noindex` (personal list), which Lighthouse scores as "not crawlable".
-† Caused by the temporary demo visualizer inside the iframe (three.js from a CDN, heavy main-thread work). The page around it is fine; recheck when the real visualizer replaces it.
+† Caused by the temporary demo visualizer inside the iframe (three.js from a CDN, heavy main-thread work). The page around it is fine. Since 2026-11-29 three.js comes from our own site as one file, tile textures are built in background workers, and the room draws at 1× only while moving (see `DECISIONS.md` → 3D Visualizer page); rerun this row on the live URL, and again when the real visualizer replaces the demo.

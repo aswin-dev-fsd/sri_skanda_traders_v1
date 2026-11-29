@@ -9,4 +9,11 @@ export default defineConfig({
   build: {
     format: 'file',
   },
+  vite: {
+    build: {
+      // The 3D visualizer's script bundles three.js (about 645 kB minified, 135 kB over the
+      // wire). Every other page stays far below this, so a warning still means something.
+      chunkSizeWarningLimit: 700,
+    },
+  },
 });
