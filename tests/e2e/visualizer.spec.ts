@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 // The script creates the iframe when the 3D view is switched On, so it must still get its sizing
 // styles (it once fell back to the browser's 300 × 150 default). The heavy WebGL embed is stubbed.
 test('3D view switched On fills the visualizer frame', async ({ page }) => {
-  await page.route('**/embed/visualizer.html', (route) =>
+  await page.route('**/embed/visualizer', (route) =>
     route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Visualizer stub</title>' }),
   );
   await page.goto('/visualizer');
@@ -42,7 +42,7 @@ test('Save and Enquire from the visualizer reach My Selection and the enquiry dr
       document.getElementById('enquire').onclick = () => send('enquire');
       send('look');
     </script>`;
-  await page.route('**/embed/visualizer.html', (route) => route.fulfill({ contentType: 'text/html', body: stub }));
+  await page.route('**/embed/visualizer', (route) => route.fulfill({ contentType: 'text/html', body: stub }));
   await page.goto('/visualizer');
   await page.locator('[data-viz-switch]').click();
 

@@ -55,7 +55,7 @@ const cases = [
 for (const path of pages) {
   test(`${path} fits a phone screen`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'phone', 'Phone widths only.');
-    await page.route('**/embed/visualizer.html', (route) =>
+    await page.route('**/embed/visualizer', (route) =>
       route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><title>Visualizer</title></html>' }),
     );
 

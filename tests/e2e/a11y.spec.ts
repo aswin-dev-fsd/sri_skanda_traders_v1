@@ -25,7 +25,7 @@ for (const path of pages) {
 
     // The WebGL visualizer shares the page's main thread and starves headless Chrome; it is the
     // temporary demo and excluded from this audit, so serve a blank stand-in for it.
-    await page.route('**/embed/visualizer.html', (route) =>
+    await page.route('**/embed/visualizer', (route) =>
       route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><title>Visualizer</title></html>' }),
     );
     await page.goto(path);
