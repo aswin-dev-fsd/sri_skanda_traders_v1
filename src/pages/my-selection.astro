@@ -72,7 +72,7 @@ import { business, features, routes, spaces } from '@/config/site';
       <div class="empty" data-ms-empty hidden>
         <Icon name="star" size={88} class="empty-star" />
         <h2>Nothing saved yet.</h2>
-        <p class="body-lg muted">Tap the ☆ on any collection or product to keep it here.</p>
+        <p class="body-lg muted">Tap the <Icon name="star" size={18} class="inline-star" /><span class="visually-hidden">star</span> on any collection or product to keep it here.</p>
         <div class="empty-actions">
           <Button href={routes.products} arrow>Browse products</Button>
           {features.visualizer && <Button variant="secondary" href={routes.visualizer}>Try the 3D Visualizer</Button>}
@@ -624,6 +624,12 @@ import { business, features, routes, spaces } from '@/config/site';
       background: repeating-linear-gradient(transparent 0 27px, #bbb 27px 28px);
     }
   }
+  /* The star inside the sentence sits on the text line, in the text colour. */
+  .empty :global(.inline-star) {
+    display: inline-block;
+    vertical-align: -3px;
+  }
+
 </style>
 
 <script>

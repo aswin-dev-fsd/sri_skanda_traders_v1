@@ -2,7 +2,8 @@
 // Sri Skanda 3D Visualizer at /embed/visualizer (built as embed/visualizer.html; Vercel cleanUrls serves it without .html), shown in
 // an iframe on /visualizer by VisualizerEmbed.astro. The styles stay inline (is:inline) as in the
 // original demo; the room script is bundled by Vite from src/visualizer/room.js, three.js included.
-// Fonts and the logo are plain files in public/embed/.
+// Fonts and the logo are plain files in public/embed/. Icons come from the site's Icon component.
+import Icon from '@/components/ui/Icon.astro';
 ---
 
 <!doctype html>
@@ -179,6 +180,7 @@
       white-space: nowrap;
     }
 
+    .seg-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
     .seg-btn:hover { background: var(--beige); }
     .seg-btn.active { background: var(--green); color: var(--ivory); font-weight: 600; }
 
@@ -245,12 +247,23 @@
       gap: 8px;
       flex: 1;
       min-width: 0;
-      justify-content: center;
+      justify-content: flex-start;
       overflow-x: auto;
       scrollbar-width: none;
     }
 
     .topbar-groups::-webkit-scrollbar { display: none; }
+
+    /* Centred when there is room; when there is not, it starts at the left and scrolls, instead
+       of cutting off both ends (plain centring hides the left end out of scroll reach). */
+    .topbar-groups > :first-child { margin-left: auto; }
+    .topbar-groups > :last-child { margin-right: auto; }
+
+    /* The "Light" and "Taps & fittings" labels need a wide screen; the groups keep their names
+       for screen readers (aria-label). */
+    @media (max-width: 1349px) {
+      .topbar-groups .toolbar-label { display: none; }
+    }
 
     .top-actions {
       display: flex;
@@ -1000,7 +1013,7 @@
   <div class="vignette-overlay"></div>
 
   <!-- Shown while the controls are hidden -->
-  <button class="exit-photo-btn" id="btn-exit-photo">&#10005; Show controls</button>
+  <button class="exit-photo-btn" id="btn-exit-photo"><Icon name="close" size={18} /> Show controls</button>
 
   <!-- Direction and zoom readout: off until turned on in Advanced settings -->
   <div class="compass-hud glass" id="compass-hud" hidden>
@@ -1034,9 +1047,9 @@
     <div class="topbar-groups" id="topbar-groups">
       <div class="toolbar-group" id="group-light" role="group" aria-label="Light">
         <span class="toolbar-label">Light</span>
-        <button class="seg-btn" data-mood="daylight">&#9729; Day</button>
-        <button class="seg-btn active" data-mood="golden">&#9728; Evening</button>
-        <button class="seg-btn" data-mood="midnight">&#9790; Night</button>
+        <button class="seg-btn" data-mood="daylight"><Icon name="sun" size={18} /> Day</button>
+        <button class="seg-btn active" data-mood="golden"><Icon name="sunset" size={18} /> Evening</button>
+        <button class="seg-btn" data-mood="midnight"><Icon name="moon" size={18} /> Night</button>
       </div>
 
       <div class="toolbar-group" id="group-fittings" role="group" aria-label="Taps and fittings">
@@ -1111,7 +1124,7 @@
         Show direction and zoom on screen
       </label>
 
-      <button class="btn wide-btn" id="btn-spec" title="Tiles and quantities for this room">&#9776; Tile list and quantities</button>
+      <button class="btn wide-btn" id="btn-spec" title="Tiles and quantities for this room"><Icon name="list" size={18} /> Tile list and quantities</button>
     </div>
   </section>
 
@@ -1173,8 +1186,8 @@
           </div>
           <div class="opt-grid" id="pattern-grid" style="grid-template-columns: repeat(2, 1fr);">
             <button class="opt-pill active" data-pattern="grid">Straight</button>
-            <button class="opt-pill" data-pattern="brick">&frac12; offset</button>
-            <button class="opt-pill" data-pattern="third">&#8531; offset</button>
+            <button class="opt-pill" data-pattern="brick">Half offset</button>
+            <button class="opt-pill" data-pattern="third">Third offset</button>
             <button class="opt-pill" data-pattern="herringbone">Herringbone</button>
           </div>
         </div>
@@ -1248,29 +1261,29 @@
   <!-- Where you stand, and turning -->
   <nav class="camera-dock glass" aria-label="Where you stand">
     <span class="toolbar-label">Stand at</span>
-    <button class="seg-btn active" data-spot="center">&#9673; Middle</button>
+    <button class="seg-btn active" data-spot="center"><Icon name="target" size={18} /> Middle</button>
     <button class="seg-btn" data-spot="vanity">Basin</button>
     <button class="seg-btn" data-spot="shower">Shower</button>
     <button class="seg-btn" data-spot="tub">Bath</button>
     <button class="seg-btn" data-spot="door">Door</button>
     <div class="dock-sep"></div>
     <span class="toolbar-label">Turn</span>
-    <button class="seg-btn" id="btn-turn-left" title="Look left">&#8634; Left</button>
-    <button class="seg-btn" id="btn-turn-right" title="Look right">Right &#8635;</button>
-    <button class="seg-btn" id="btn-turn-180" title="Look behind you">&#8644; Turn around</button>
-    <button class="seg-btn" id="btn-autopan" title="Turn slowly on the spot">&#10227; Slow spin</button>
+    <button class="seg-btn" id="btn-turn-left" title="Look left"><Icon name="turn-left" size={18} /> Left</button>
+    <button class="seg-btn" id="btn-turn-right" title="Look right">Right <Icon name="turn-right" size={18} /></button>
+    <button class="seg-btn" id="btn-turn-180" title="Look behind you"><Icon name="turn-around" size={18} /> Turn around</button>
+    <button class="seg-btn" id="btn-autopan" title="Turn slowly on the spot"><Icon name="spin" size={18} /> Slow spin</button>
   </nav>
 
   <!-- Bottom action bar: room actions left, our actions right. Save, WhatsApp and Enquire only
        appear when the website page around this embed answers (see VisualizerEmbed.astro). -->
   <div class="action-bar glass" id="action-bar">
     <div class="action-group">
-      <button class="btn act-btn" id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>&#8630;<span class="act-label">Undo</span></button>
-      <button class="btn act-btn act-redo" id="btn-redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>&#8631;<span class="act-label">Redo</span></button>
-      <button class="btn act-btn" id="btn-reset-all" title="Put every surface back how it started" aria-label="Start again">&#10226;<span class="act-label">Start again</span></button>
+      <button class="btn act-btn" id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><Icon name="undo" size={18} /><span class="act-label">Undo</span></button>
+      <button class="btn act-btn act-redo" id="btn-redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled><Icon name="redo" size={18} /><span class="act-label">Redo</span></button>
+      <button class="btn act-btn" id="btn-reset-all" title="Put every surface back how it started" aria-label="Start again"><Icon name="reset" size={18} /><span class="act-label">Start again</span></button>
     </div>
     <div class="action-group">
-      <button class="btn act-btn" id="btn-capture" title="Download a picture of this view" aria-label="Save picture">&#128247;<span class="act-label">Save picture</span></button>
+      <button class="btn act-btn" id="btn-capture" title="Download a picture of this view" aria-label="Save picture"><Icon name="camera" size={18} /><span class="act-label">Save picture</span></button>
       <div class="site-actions" id="site-actions" hidden>
         <button class="btn act-btn act-save" id="btn-save" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
@@ -1292,7 +1305,7 @@
           <div class="panel-title" id="spec-title">Tile list for this room</div>
           <div class="modal-sub">Sample bathroom, 5.6 × 4.6 m and 3 m high. Quantities include 10% extra for cutting.</div>
         </div>
-        <button class="btn" id="btn-close-spec">&#10005; Close</button>
+        <button class="btn" id="btn-close-spec"><Icon name="close" size={18} /> Close</button>
       </div>
       <div class="modal-body" id="spec-modal-body"></div>
     </div>

@@ -16,6 +16,7 @@ When a decision changes, edit it here and note the change in that day's changelo
 | Styling | Plain CSS with design tokens (CSS custom properties) | The brief already defines every colour, radius and spacing value. |
 | Fonts | Poppins, self-hosted via `@fontsource/poppins` | Faster, no third-party request. |
 | 3D library | `three`, pinned to 0.170.0 (the version the demo visualizer was built on), bundled into the visualizer page by Vite. Added 2026-11-29 with the user's approval. | Before, the visualizer loaded it from a CDN as 19 separate files; now it is one cached file from our own site and no third-party request. |
+| Icons | Our own thin-line inline SVG set in `src/components/ui/Icon.astro` (24px grid, round ends, `currentColor`), used by the website and the 3D visualizer. No emoji or Unicode symbols as icons, no icon font, no icon package. Added 2026-11-30. | Emoji and symbols look different on every phone and computer (some phones draw ☀ ☁ as colour emoji); inline SVG matches everywhere, needs no extra request, and takes each button's colour. Lucide is the fallback if a large ready-made set is ever needed. |
 | Search | Small JSON index of collections, categories and codes, searched with Fuse.js | Suggestions come from catalogue data, not page text. |
 | Map | Static styled map image + "Get directions" link to Google Maps | On-brand, ₹0, no API key or third-party script. |
 | Analytics | None | |

@@ -2,6 +2,7 @@
 // Visualizer 03 — How to choose the right tile: five topics, as chips on desktop and an accordion
 // on phones (the same <details> elements; on desktop the chips open one at a time). 250ms fade.
 import SampleChip from '@/components/ui/SampleChip.astro';
+import Icon from '@/components/ui/Icon.astro';
 
 const topics = [
   {
@@ -87,7 +88,7 @@ const sizeRects = [
                   <ul class="checks">
                     {['Bathroom', 'Parking', 'Outdoor'].map((room) => (
                       <li>
-                        <span class="tick">✓</span>
+                        <span class="tick"><Icon name="check" size={18} /></span>
                         {room}
                       </li>
                     ))}

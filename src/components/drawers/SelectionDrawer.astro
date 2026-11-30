@@ -14,7 +14,7 @@ import { routes } from '@/config/site';
 
   <div class="empty" data-selection-empty hidden>
     <Icon name="star" size={40} class="empty-star" />
-    <p>Nothing saved yet. Tap the ☆ on any tile to keep it here.</p>
+    <p>Nothing saved yet. Tap the <Icon name="star" size={18} class="inline-star" /><span class="visually-hidden">star</span> on any tile to keep it here.</p>
   </div>
 
   <template data-selection-row>
@@ -141,6 +141,12 @@ import { routes } from '@/config/site';
   .actions[hidden] {
     display: none;
   }
+  /* The star inside the sentence sits on the text line, in the text colour. */
+  .empty :global(.inline-star) {
+    display: inline-block;
+    vertical-align: -3px;
+  }
+
 </style>
 
 <script>

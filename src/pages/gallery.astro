@@ -116,7 +116,11 @@ const googleUrl = isPlaceholder(business.googleReviewsUrl) ? '#' : business.goog
         <div class="review-bar">
           <p>
             <strong>Read our reviews on Google</strong>
-            {business.googleRating && <span class="rating tabular">{business.googleRating} ★</span>}
+            {business.googleRating && (
+              <span class="rating tabular">
+                {business.googleRating} <Icon name="star" size={18} filled /><span class="visually-hidden">stars</span>
+              </span>
+            )}
           </p>
           <Button variant="secondary" size="sm" href={googleUrl} target="_blank" rel="noopener" arrow>See all on Google</Button>
         </div>
@@ -479,6 +483,9 @@ const googleUrl = isPlaceholder(business.googleReviewsUrl) ? '#' : business.goog
   }
 
   .rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     margin-left: 12px;
     font-weight: 600;
   }
