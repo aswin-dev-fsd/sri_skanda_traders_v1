@@ -10,7 +10,7 @@ All files live **outside the repo**, in `D:\DreamLand\Projects\Sri Skanda Trader
 |---|---|---|
 | `Skanda Photos and Videos\Skanda\` | Shoot 1, 18 Nov 2026: 46 video clips (`C3314`–`C3364`) | 6.4 GB |
 | `Skanda Photos and Videos\Skanda\Photos\` | Shoot 1: 52 photos (`V_C04235`–`V_C04330`) | 420 MB |
-| `Skanda Photos and Videos\` (the folder's own root) | Shoot 3, 24 Nov 2026: 24 video clips (`C3419`–`C3449`), one testimonial and one finished building | 3.4 GB |
+| `Skanda Photos and Videos\Projects & Testimonials 24-11-2026\` | Shoot 3, 24 Nov 2026: 121 video clips (`C3419`–`C3558`) in 7 subfolders, one per place: 3 testimonials, 5 projects and the showroom | 12.5 GB |
 | `Skanda Photos and Videos\Testimonial 03-12-2026 & 04-12-2026\` | Shoot 2, 3–4 Dec 2026: 90 video clips (`C3785`–`C3876`), 32 photos (`V_C05715`–`V_C05747`) | 12 GB |
 | `Logo\` | 9 logo PNGs (same files as `docs/Files/Logo/`) | 3.4 MB |
 | `Photos and Videos Zips\` | The Google Drive zips both shoots came in; everything in them is already extracted | 18 GB |
@@ -19,7 +19,7 @@ Camera: Sony A7 IV, FE 24–105 mm F4 (shoot 3: E 17–28 mm F2.8). Photos 7008 
 
 **Most videos are vertical (9:16).** The camera stores them as 1920 × 1080 with a 90° rotation flag, so they play upright as 1080 × 1920. Only these are landscape (16:9): C3360, C3361, C3362, C3363, C3364 and C3796. Any export must keep the rotation (ffmpeg does by default).
 
-Gaps in the numbering, not in the Drive zips either (probably deleted by the photographer): videos C3331, C3332, C3341, C3343, C3345, C3431–C3433, C3436, C3437, C3444, C3445, C3830, C3869; photos V_C04237, 04239, 04241, 04258–04298, 05724.
+Gaps in the numbering, not in the Drive zips either (probably deleted by the photographer): videos C3331, C3332, C3341, C3343, C3345, C3431–C3433, C3436, C3437, C3444, C3445, C3464–C3466, C3471, C3495, C3496, C3503, C3527, C3535, C3544, C3548, C3557, C3830, C3869; photos V_C04237, 04239, 04241, 04258–04298, 05724.
 
 ## Permissions
 
@@ -84,19 +84,19 @@ The 9 bays (best shot first):
 
 ---
 
-## Shoot 3: C.S. Engineering office and building, 24 Nov 2026
+## Shoot 3: projects, testimonials and the showroom, 24 Nov 2026
 
-**Still downloading.** The Google Drive "skanda" folder this comes from holds 243 items, running on to at least C3558 (clips and their `M01.XML` files, dated 24–25 Nov). Only C3419–C3449 had arrived when this was written; review the rest when they land and extend this section.
+121 vertical clips (`C3419`–`C3558`), one day, seven places, sorted into one subfolder each under `Skanda Photos and Videos\Projects & Testimonials 24-11-2026\`. Each clip keeps its `M01.XML` beside it. Times are IST. Names come from signboards in the footage; confirm each with the client before publishing.
 
-24 vertical clips in the root of `Skanda Photos and Videos\`, filmed 12:31–13:05 at one place. The signboard reads "C.S. Engineering (Spares Exports) · Surya Civil UP (Civil & Road Contractors) · S.R.S. Trust Office". Confirm the names with the client.
-
-| # | Clips | What's in them |
-|---|---|---|
-| J1 Testimonial | **C3420** (2 min 3 s), **C3423** (63 s), C3419 (23 s); C3421, C3422 are under 2 s | Man in a white shirt at a dark office desk, portrait photos on the wall. Sound is quieter than shoot 2 (about −26 dB average): raise it about 8–10 dB when exporting |
-| J2 Signboard | C3424–C3427 | The name board in front of the building's pink-brown cladding |
-| J3 Brick-look boundary wall | **C3429**, C3428, C3430 | Red brick-look cladding on a low outside wall (elevation or outdoor wall tiles) |
-| J4 Kitchen | **C3434**, **C3435**, C3438–C3441 | Large L-shaped kitchen: ivory glossy wall tiles, black granite counter, grey cabinets, glossy beige floor |
-| J5 Empty rooms | C3442, C3443, C3446–C3449 | Bare rooms and corridor with a glossy beige floor, freshly finished |
+| # | Place (subfolder) | Clips | Testimonial | B-roll and what's tiled |
+|---|---|---|---|---|
+| J | **C.S. Engineering office** (`01 CS Engineering office`), 12:31–13:05. Signboard: "C.S. Engineering (Spares Exports) · Surya Civil UP (Civil & Road Contractors) · S.R.S. Trust Office" | C3419–C3449 (24) | **C3420** (2 min 3 s), **C3423** (63 s), C3419 (23 s), man in a white shirt at a dark office desk; C3421, C3422 are under 2 s. Quiet (about −26 dB average): raise it 8–10 dB when exporting | Signboard against pink-brown cladding (C3424–C3427); red brick-look cladding on a low outside wall (**C3429**, C3428, C3430); large L-shaped kitchen, ivory glossy wall tiles, black granite counter, grey cabinets (**C3434**, **C3435**, C3438–C3441); bare rooms and corridor, glossy beige floor (C3442, C3443, C3446–C3449) |
+| K | **Royal Meadows layout, KNR Property Developers** (`02 Royal Meadows KNR layout`), 13:06–13:12 | C3450–C3459 (10) | — | A house porch with tiles stacked against the wall, not yet laid (C3450–C3452); white modern house with a blue glass band (C3453, C3454); the layout street (C3455); entrance arch and KNR sign (C3456–C3459) |
+| L | **Kannampalayam Special Grade Town Panchayat, new office** (`03 Kannampalayam Panchayat office`), 13:22–13:50. The plaque (C3487, 2.4 s) says it was built under the 2025–26 capital grant scheme and opened 04.03.2026 | C3460–C3488 (25) | **C3474** (71 s), C3476 (23 s), C3473, C3475 (7–8 s): woman in a purple saree at her desk. Her desk board reads "Pushpalatha R…", probably the chairperson. Sound −17 to −20 dB, fine | Columned white front with a red-and-grey paved forecourt (**C3467**, **C3468**, C3460–C3463, C3469, C3470); terracotta-pattern porch floor tiles (**C3472**); office rooms (C3477); **black granite stairs** (**C3478**, C3479); large halls with a glossy beige floor (C3480–C3482); wood-look floor storeroom (C3483, C3484); office doorway (C3485, C3486). C3488: a building seen over a compound wall, maybe not the same place |
+| M | **VKS Homes, Vedha layout** (`04 VKS Homes Vedha`), 15:40–16:09 | C3491–C3516 (23) | **C3513** (59 s), C3512 (8 s): man in a purple shirt at the VKS Homes office. Sound about −16 dB, fine | L-shaped kitchen with onyx-look wall tiles and grey cabinets (**C3494**, C3491–C3493); white marble-look wall with a black diamond feature, still being finished (C3497–C3499); bedrooms with a marble-look floor and wardrobes (C3500–C3507); black granite stairs with a glass rail (**C3508**, C3509); house fronts (C3510, C3511); the Vedha entrance wall (**C3515**) and street (C3514, C3516) |
+| N | **Commercial building, name not known** (`05 Commercial building (name TBC)`), 16:49–16:54 | C3517–C3520 (4) | — | Large empty hall with granite-clad pillars (C3517, **C3518**); beige wall-tile dado (C3519); 3-storey shell (C3520) |
+| O | **Madhuram Veg Restaurant, Dhivyam Hall** (`06 Madhuram Veg Restaurant`), 17:37–18:03 | C3521–C3543 (21) | — | Day front and road sign (C3521–C3523); entrance and dining hall (C3524, C3525); grey wall tiles with lettering (C3526); pink-tiled pillar (C3528); **patterned blue encaustic-look floor** (**C3529**, **C3530**); stone-look wall tiles with a decorative border strip (C3531–C3533, C3537); **brown wood-look wall tiles behind the wash basins, black granite counter** (**C3534**, C3536); **evening front with the lights on** (**C3538**–C3543); evening road sign (C3540) |
+| P | **Sri Skanda showroom** (`07 Skanda showroom`), 14:32 and 18:19–18:28 | C3489, C3490, C3545–C3558 (14) | — | A customer in an orange saree walking the bathware aisle (C3489, C3490, 18 s); aisle walkthroughs past the Dali banners (**C3545**, 18 s; C3546, 23 s, swings round); Johnson bathware bay, WCs and shower panels (**C3547**, C3549, C3553, C3554); basin wall on green tiles (**C3550**–C3552); lit large-slab panels (C3555, C3558); tile bays with floor samples (**C3556**) |
 
 ---
 
@@ -146,28 +146,28 @@ Grouped by place and time. Names come from signboards in the footage; confirm ea
 
 ## Placement by page
 
-"S1" is shoot 1 (showroom), "S2" is shoot 2 (testimonials and projects), "S3" is shoot 3 (C.S. Engineering).
+"S1" is shoot 1 (showroom), "S2" is shoot 2 (testimonials and projects), "S3" is shoot 3 (places J–P: projects, testimonials and the showroom on 24 Nov).
 
 ### Home
 
 | Section | Use | Notes |
 |---|---|---|
 | 01 Hero | Keep the "Try a floor" images | That feature needs the same room with 3 floors, which real photos can't give. Alternative: S2 living room 05740 or an S1 aisle still, and drop the floor swap. The user's choice |
-| 02 Shop by category | Tiles: S2 05740 (living room floor). Bathware: S1 04306 or 04312. Granite: S2 05743 (granite stairs) or 05738 (granite counter). Adhesives: S1 C3316 still (tile boxes being unloaded) | Adhesives has no product shot yet |
-| 03 Shop by space | Living room: 05740. Bedroom: 05737. Kitchen: 05744. Bathroom: 05735 (real home) or S1 bay 04314. Parking: still from C3829 (NR Mahal paved forecourt). Elevation: still from C3854 (stone cladding) or 05733. Outdoor: still from C3803 (courtyard pavers) or S3 C3429 (brick-look wall). Kitchen alternative: S3 C3434 still | All seven spaces now have a real image |
+| 02 Shop by category | Tiles: S2 05740 (living room floor). Bathware: S1 04306 or 04312, or S3 C3550 still (basin wall). Granite: S2 05743 (granite stairs) or 05738 (granite counter), or S3 C3478 still (panchayat granite stairs). Adhesives: S1 C3316 still (tile boxes being unloaded) | Adhesives has no product shot yet |
+| 03 Shop by space | Living room: 05740. Bedroom: 05737. Kitchen: 05744. Bathroom: 05735 (real home) or S1 bay 04314. Parking: still from C3829 (NR Mahal paved forecourt) or S3 C3468 (panchayat forecourt). Elevation: still from C3854 (stone cladding) or 05733. Outdoor: still from C3803 (courtyard pavers) or S3 C3429 (brick-look wall). Kitchen alternatives: S3 C3434 or C3494 stills. Bedroom alternative: S3 C3500 still | All seven spaces now have a real image |
 | 04 3D Visualizer band | No change | Before/after slider still needs the AI images |
 | 06 Why Sri Skanda ("People's Trust" frame) | S2 05727 or 05729 (family choosing with staff), or S1 C3337 still | Fits "Choose with people you can trust" |
 | 07 Brands | Real brands seen: Dali Ceramico, Oragress, KAG Tiles, JSW | Confirm the list and get logo files |
-| 08 Real homes | Large photo: S2 05740 (Home 2 living room). Review cards: short quotes from the testimonials (A, B, F, G, H, I, J) | "Shop this look" needs the collection names used in each home |
+| 08 Real homes | Large photo: S2 05740 (Home 2 living room). Review cards: short quotes from the testimonials (A, B, F, G, H, I, J, L, M) | "Shop this look" needs the collection names used in each home |
 | 09 Visit our showroom | Optional: S1 04243 (shopfront) beside the map | Not in the brief |
 
 ### Gallery
 
 | Tab | Use |
 |---|---|
-| Projects | One project per place: **Home 2** (05740–05746: living, kitchen, stairs), **Home 1** (05733–05739: exterior, bedroom, bathroom, kitchen), **NR Mahal** (C3829–C3837 stills: front, forecourt, hall), **Memorial hall** (05715, C3805 dining hall, C3792 stairs), **Sulur commercial complex** (C3810, C3811 stills), **C.S. Engineering building** (S3: kitchen C3434/C3435, rooms C3442/C3449, brick-look wall C3429). Each needs an area name and the tiles used |
-| Showroom | Front: S1 04242. Grid: S1 bays (04299, 04302, 04306, 04310, 04312, 04314, 04319, 04325, 04329), lobby (C3322 still), slab racks (C3344 still), lit panels (C3340 still). **Walkthrough video (16:9):** C3360/C3361 → C3362 → C3363/C3364, 60–90 s. A **vertical cut** for phones from C3321, C3322, C3325, C3330, C3334, C3337, C3352 |
-| Reviews | **Video testimonials** (vertical, open in the modal): A C3785, B C3791 and C3797, D C3817, E C3820, F C3822, G C3838–C3840, H C3856 (+C3855, C3858, C3859, C3862), I C3875, J (S3) C3420 and C3423. Each needs the speaker's name and area. Trim the long ones (B C3797 is 3 min 23 s, J C3420 is 2 min 3 s) to 30–60 s highlights |
+| Projects | One project per place: **Home 2** (05740–05746: living, kitchen, stairs), **Home 1** (05733–05739: exterior, bedroom, bathroom, kitchen), **NR Mahal** (C3829–C3837 stills: front, forecourt, hall), **Memorial hall** (05715, C3805 dining hall, C3792 stairs), **Sulur commercial complex** (C3810, C3811 stills), **C.S. Engineering building** (S3 J: kitchen C3434/C3435, rooms C3442/C3449, brick-look wall C3429), **Kannampalayam Town Panchayat office** (S3 L: front C3467/C3468, porch tiles C3472, granite stairs C3478, hall C3480), **VKS Homes, Vedha** (S3 M: kitchen C3494, feature wall C3498, bedroom C3500, granite stairs C3508, house front C3510), **Madhuram Veg Restaurant** (S3 O: evening front C3538, patterned floor C3529/C3530, wash area C3534, bordered walls C3532), **commercial building** (S3 N: granite pillars C3518; name to confirm). Royal Meadows (S3 K) shows tiles not yet laid, so skip it. Each needs an area name and the tiles used |
+| Showroom | Front: S1 04242. Grid: S1 bays (04299, 04302, 04306, 04310, 04312, 04314, 04319, 04325, 04329), lobby (C3322 still), slab racks (C3344 still), lit panels (C3340 still); S3 Johnson bay (C3547 still), basin wall (C3550 still), tile bays (C3556 still). **Walkthrough video (16:9):** C3360/C3361 → C3362 → C3363/C3364, 60–90 s. A **vertical cut** for phones from C3321, C3322, C3325, C3330, C3334, C3337, C3352, plus S3 C3545 (aisle) and C3489 (customer in the bathware aisle) |
+| Reviews | **Video testimonials** (vertical, open in the modal): A C3785, B C3791 and C3797, D C3817, E C3820, F C3822, G C3838–C3840, H C3856 (+C3855, C3858, C3859, C3862), I C3875, J (S3) C3420 and C3423, L (S3) C3474 (+C3476), M (S3) C3513. Each needs the speaker's name and area. Trim the long ones (B C3797 is 3 min 23 s, J C3420 is 2 min 3 s) to 30–60 s highlights |
 
 ### About
 
@@ -182,9 +182,9 @@ Grouped by place and time. Names come from signboards in the footage; confirm ea
 
 | Page | Use |
 |---|---|
-| Collection · "See it laid" | Real rooms from S2 once the client names the collection in each (e.g. the Home 2 living floor, the Home 1 bathroom onyx); the S1 bays likewise |
+| Collection · "See it laid" | Real rooms from S2 once the client names the collection in each (e.g. the Home 2 living floor, the Home 1 bathroom onyx); S3 likewise (the Madhuram patterned floor C3529, the VKS onyx-look kitchen wall C3494, the Madhuram wood-look wash wall C3534); the S1 bays likewise |
 | Bathware product pages | S1 04312, 04313 (pedestal basin and tap), 04306 (vessel basin). In-room shots, not plain product shots |
-| Granite product pages | S2 05743, C3866 (black granite stairs), 05738 (kitchen counter), C3850 (granite treads); S3 C3435 (long black granite counter) |
+| Granite product pages | S2 05743, C3866 (black granite stairs), 05738 (kitchen counter), C3850 (granite treads); S3 C3435 (long black granite counter), C3478/C3479 and C3508 (granite stairs), C3518 (granite-clad pillar), C3534 (granite wash counter) |
 | Contact | Optional: S1 04254 (entrance) as a "find us" photo; not in the brief |
 | Site-wide | Logo files above |
 
@@ -192,7 +192,8 @@ Grouped by place and time. Names come from signboards in the footage; confirm ea
 
 ## Still missing
 
-- Who the people are: the teal-uniform staff member (S2 05717–05723), the bearded man (S1 C3337–C3339, S2 C3820), the founder, and each testimonial speaker's name and area.
+- Who the people are: the teal-uniform staff member (S2 05717–05723), the bearded man (S1 C3337–C3339, S2 C3820), the founder, and each testimonial speaker's name and area (including S3: the C.S. Engineering speaker, the Kannampalayam speaker, probably chairperson Pushpalatha R…, and the VKS Homes speaker).
+- The name of the S3 commercial building (C3517–C3520), and whether S3 C3488 belongs to the Kannampalayam office.
 - A posed team photo and staff portraits (About → The people).
 - The tile collections and codes used in each project and display bay.
 - A JSW adhesive product shot.
