@@ -5,8 +5,8 @@ Website for Sri Skanda Traders, a tiles, granite and bathware showroom in Sulur,
 ## Sources of truth
 
 - **Decisions** (stack, data, features, task order): [`docs/DECISIONS.md`](docs/DECISIONS.md). Read it before starting any task.
-- **Design brief** (design system, shared components, every page): [`docs/Website prompts/Full website Prompt..txt`](docs/Website%20prompts/Full%20website%20Prompt..txt). Read Prompt 00 plus the prompt for the page you are building.
-- **Reference Home mockup**: [`docs/Website prompts/Sri Skanda Home Mockup – Home page ( reference ).html`](docs/Website%20prompts/Sri%20Skanda%20Home%20Mockup%20–%20Home%20page%20(%20reference%20).html). Visual reference only; its code is a design-tool bundle.
+- **Design brief** (design system, shared components, every page): [`docs/Files/Website prompts/Full website Prompt..txt`](docs/Files/Website%20prompts/Full%20website%20Prompt..txt). Read Prompt 00 plus the prompt for the page you are building.
+- **Reference Home mockup**: [`docs/Files/Website prompts/Sri Skanda Home Mockup – Home page ( reference ).html`](docs/Files/Website%20prompts/Sri%20Skanda%20Home%20Mockup%20–%20Home%20page%20(%20reference%20).html). Visual reference only; its code is a design-tool bundle.
 - **Temporary 3D visualizer**: [`docs/tessera_360_3d_home_interior_tile_visualizer_temporary.html`](docs/tessera_360_3d_home_interior_tile_visualizer_temporary.html).
 
 When the brief and `DECISIONS.md` disagree, `DECISIONS.md` wins.

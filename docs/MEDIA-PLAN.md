@@ -8,10 +8,12 @@ All files live **outside the repo**, in `D:\DreamLand\Projects\Sri Skanda Trader
 
 | Folder | What | Size |
 |---|---|---|
-| `Skanda Photos and Videos\Skanda\` | Shoot 1, 18 Nov 2026: 46 video clips (`C3314`–`C3364`) | 6.4 GB |
-| `Skanda Photos and Videos\Skanda\Photos\` | Shoot 1: 52 photos (`V_C04235`–`V_C04330`) | 420 MB |
+| `Skanda Photos and Videos\Showroom 18-11-2026\` | Shoot 1, 18 Nov 2026: 46 video clips (`C3314`–`C3364`) in 7 subfolders, one per topic (`01 Evening walkthrough 16-9` to `07 Pooja corner`, matching the video groups below) | 6.4 GB |
+| `Skanda Photos and Videos\Showroom 18-11-2026\Photos\` | Shoot 1: 52 photos (`V_C04235`–`V_C04330`) in `Shopfront\` (20) and `Bathroom display bays\` (32) | 420 MB |
 | `Skanda Photos and Videos\Projects & Testimonials 24-11-2026\` | Shoot 3, 24 Nov 2026: 121 video clips (`C3419`–`C3558`) in 7 subfolders, one per place: 3 testimonials, 5 projects and the showroom | 12.5 GB |
-| `Skanda Photos and Videos\Testimonial 03-12-2026 & 04-12-2026\` | Shoot 2, 3–4 Dec 2026: 90 video clips (`C3785`–`C3876`), 32 photos (`V_C05715`–`V_C05747`) | 12 GB |
+| `Skanda Photos and Videos\Projects & Testimonials 03-12-2026 & 04-12-2026\` | Shoot 2, 3–4 Dec 2026: 90 video clips (`C3785`–`C3876`), 32 photos (`V_C05715`–`V_C05747`) in 11 subfolders: one per place A–I (`01 Aero Engineers builder office` to `09 Man in cream shirt`), plus `10 Staff member in field (photos)` and `11 Showroom family choosing (photos)` | 12 GB |
+
+Each clip's `M01.XML` sits beside it, and file names are the camera's own, so a clip number below is enough to find it.
 | `Logo\` | 9 logo PNGs (same files as `docs/Files/Logo/`) | 3.4 MB |
 | `Photos and Videos Zips\` | The Google Drive zips both shoots came in; everything in them is already extracted | 18 GB |
 
@@ -102,7 +104,7 @@ The 9 bays (best shot first):
 
 ## Shoot 2: testimonials and projects, 3–4 Dec 2026
 
-Grouped by place and time. Names come from signboards in the footage; confirm each with the client before publishing.
+Grouped by place and time; each place A–I has its own subfolder, numbered 01–09 in the same order. Names come from signboards in the footage; confirm each with the client before publishing.
 
 ### Places and testimonials
 

@@ -1,7 +1,7 @@
 # Decisions
 
 Pre-build decisions for the Sri Skanda Traders website, agreed on 2026-11-02.
-The design brief lives in [`Website prompts/Full website Prompt..txt`](Website%20prompts/Full%20website%20Prompt..txt).
+The design brief lives in [`Files/Website prompts/Full website Prompt..txt`](Files/Website%20prompts/Full%20website%20Prompt..txt).
 When a decision changes, edit it here and note the change in that day's changelog.
 
 ## Stack
@@ -92,7 +92,7 @@ All routes live in `routes` in `src/config/site.ts`.
 
 ## 3D Visualizer page
 
-- The embedded visualizer's address is `/embed/visualizer`, kept apart from the `/visualizer` page so the two cannot clash. It is an internal page for the iframe, not one customers visit. `src/pages/embed/visualizer.astro` builds to `embed/visualizer.html` (`build.format: 'file'`), and Vercel's `cleanUrls` serves it without `.html` and redirects the old `/embed/visualizer.html` address there. Changed 2026-11-29 at the user's request: it was `/embed/visualizer.html`. The iframe (`src/pages/visualizer.astro`), the iPhone full-screen fallback (which opens the same address) and the tests use the new address. Since 2026-11-29 it is built from `src/pages/embed/visualizer.astro` (markup and inline styles) and `src/visualizer/` (`room.js`: the 3D room and controls; `textures.js`: tile texture maths; `texture-worker.js`); before that it was a static file, `public/embed/visualizer.html`. The page is `noindex`. Its title, brand line and the screenshot file name were changed from the original in `docs/`; since 2026-11-23 also its labels and a bottom action bar, and since 2026-11-24 its whole look and layout (below). It loads Poppins from `public/embed/fonts/` (copied from `@fontsource/poppins`) and a small logo, `public/embed/logo-mark.png` (made from `src/assets/brand/logo-on-green.png`), because a static file cannot use the site's bundled assets. Backups of the embed and `VisualizerEmbed.astro` from before the 2026-11-24 restyle are in `docs/backups/` and on git tag `backup/visualizer-2026-11-24`.
+- The embedded visualizer's address is `/embed/visualizer`, kept apart from the `/visualizer` page so the two cannot clash. It is an internal page for the iframe, not one customers visit. `src/pages/embed/visualizer.astro` builds to `embed/visualizer.html` (`build.format: 'file'`), and Vercel's `cleanUrls` serves it without `.html` and redirects the old `/embed/visualizer.html` address there. Changed 2026-11-29 at the user's request: it was `/embed/visualizer.html`. The iframe (`src/pages/visualizer.astro`), the iPhone full-screen fallback (which opens the same address) and the tests use the new address. Since 2026-11-29 it is built from `src/pages/embed/visualizer.astro` (markup and inline styles) and `src/visualizer/` (`room.js`: the 3D room and controls; `textures.js`: tile texture maths; `texture-worker.js`); before that it was a static file, `public/embed/visualizer.html`. The page is `noindex`. Its title, brand line and the screenshot file name were changed from the original in `docs/`; since 2026-11-23 also its labels and a bottom action bar, and since 2026-11-24 its whole look and layout (below). It loads Poppins from `public/embed/fonts/` (copied from `@fontsource/poppins`) and a small logo, `public/embed/logo-mark.png` (made from `src/assets/brand/logo-on-green.png`), because a static file cannot use the site's bundled assets. Backups of the embed and `VisualizerEmbed.astro` from before the 2026-11-24 restyle are in `docs/Files/backups/` and on git tag `backup/visualizer-2026-11-24`.
 - The visualizer page starts with the 3D view **Off** (no iframe) behind a "3D view" switch, and each browser remembers the visitor's choice (`localStorage` key `ss-viz-3d`). While the view is On, its render loop pauses when the frame is off-screen. The pause wraps the embed's `requestAnimationFrame` from the parent page; the embed file itself is not edited.
 - The page shows "Setting up the room…" until the visualizer has drawn its 3D canvas, and the error state if that has not happened after 20 seconds or the device has no WebGL.
 - Full screen uses the browser's Fullscreen API on the embed; where that is missing (iPhone Safari), the visualizer opens in a new tab instead.
@@ -168,7 +168,7 @@ Until the client sends SVGs, the header and footer use the approved ivory/gold l
 
 ## Reference Home mockup
 
-[`Website prompts/Sri Skanda Home Mockup – Home page ( reference ).html`](Website%20prompts/Sri%20Skanda%20Home%20Mockup%20–%20Home%20page%20(%20reference%20).html) is a visual reference only. Its code is a bundled design-tool export and is not reused. What it establishes:
+[`Files/Website prompts/Sri Skanda Home Mockup – Home page ( reference ).html`](Files/Website%20prompts/Sri%20Skanda%20Home%20Mockup%20–%20Home%20page%20(%20reference%20).html) is a visual reference only. Its code is a bundled design-tool export and is not reused. What it establishes:
 
 - Easing `cubic-bezier(.22,1,.36,1)` everywhere.
 - `rise`: fade + 16px rise, 0.8s, 80ms stagger, on page load.
