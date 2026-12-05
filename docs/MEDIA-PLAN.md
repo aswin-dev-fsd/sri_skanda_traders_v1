@@ -1,0 +1,201 @@
+# Media plan
+
+Where the client's real photos and videos go on the site. Written 2026-12-05 from a review of every file in the source folder. Nothing has been added to the site yet; each placement becomes its own task.
+
+## Source
+
+All files live **outside the repo**, in `D:\DreamLand\Projects\Sri Skanda Traders\Files\`:
+
+| Folder | What | Size |
+|---|---|---|
+| `Skanda Photos and Videos\Skanda\` | Shoot 1, 18 Nov 2026: 46 video clips (`C3314`–`C3364`) | 6.4 GB |
+| `Skanda Photos and Videos\Skanda\Photos\` | Shoot 1: 52 photos (`V_C04235`–`V_C04330`) | 420 MB |
+| `Skanda Photos and Videos\` (the folder's own root) | Shoot 3, 24 Nov 2026: 24 video clips (`C3419`–`C3449`), one testimonial and one finished building | 3.4 GB |
+| `Skanda Photos and Videos\Testimonial 03-12-2026 & 04-12-2026\` | Shoot 2, 3–4 Dec 2026: 90 video clips (`C3785`–`C3876`), 32 photos (`V_C05715`–`V_C05747`) | 12 GB |
+| `Logo\` | 9 logo PNGs (same files as `docs/Files/Logo/`) | 3.4 MB |
+| `Photos and Videos Zips\` | The Google Drive zips both shoots came in; everything in them is already extracted | 18 GB |
+
+Camera: Sony A7 IV, FE 24–105 mm F4 (shoot 3: E 17–28 mm F2.8). Photos 7008 × 4672 JPEG (7–12 MB). Video 1920 × 1080, 50 fps, H.264, about 100 Mbps, with camera sound (testimonial speakers wear clip-on mics; levels are healthy, about −14 to −18 dB average).
+
+**Most videos are vertical (9:16).** The camera stores them as 1920 × 1080 with a 90° rotation flag, so they play upright as 1080 × 1920. Only these are landscape (16:9): C3360, C3361, C3362, C3363, C3364 and C3796. Any export must keep the rotation (ffmpeg does by default).
+
+Gaps in the numbering, not in the Drive zips either (probably deleted by the photographer): videos C3331, C3332, C3341, C3343, C3345, C3431–C3433, C3436, C3437, C3444, C3445, C3830, C3869; photos V_C04237, 04239, 04241, 04258–04298, 05724.
+
+## Permissions
+
+The user confirmed on 2026-12-05 that the site may show everything in these files, including:
+
+- people who can be recognised (staff, workers, customers, testimonial speakers),
+- third-party brand signage and banners (Dali Ceramico, Oragress, KAG Tiles, JSW),
+- the KAG banners with a celebrity, "30% Offer" and "25 Years",
+- the showroom notices ("Photos and video not allowed", "No credit · No return · No exchange").
+
+These are allowed, not required: pick the cleanest frames anyway. Offers and prices still stay off the site (enquiry-only, see `DECISIONS.md`).
+
+## Before anything goes in the repo
+
+- **Photos:** export a web master at 2400 px on the long side (about 0.5–1 MB) into `src/assets/`, and let Astro make the sizes. Never commit the 7008 px originals.
+- **Videos:** re-encode each one: H.264 (plus an optional WebM), 1080 px on the long side or 720 px, about 2–4 Mbps, sound removed except for testimonials. Add a poster frame for each. A 60–90 s clip at 3 Mbps is about 25–35 MB.
+- **Hosting videos:** the repo and Vercel can serve a few short loops, but the testimonials (up to 3.5 minutes each) are better on YouTube (unlisted) or a video host. To decide before the Gallery task.
+- **Testimonial captions:** the site's copy is English. If the speakers talk in Tamil (not yet checked by ear), add English subtitles and use a short translated quote on the review cards.
+- Exterior photos lean (wide-angle): correct the verticals when exporting.
+
+---
+
+## Shoot 1: showroom, 18 Nov 2026
+
+### Photos (52, landscape exteriors and portrait bays)
+
+| Group | Files | What it shows | Use |
+|---|---|---|---|
+| Shopfront, straight-on | 04238, 04240, **04242**, **04243** | Full facade, wood-look cladding, logo with "People's Trust", "TILES · BATHWARE · ADHESIVES & EPOXY" | Best exteriors. Hazy sky, overhead wires |
+| Shopfront, angled | 04235, 04236, 04244, 04248–04253 | Corner views; 04253 low dramatic angle | Good; some have a gym board or parked car |
+| Shopfront, blocked | 04245, 04246, 04247 | Ambulance, auto, gym board in front | Skip |
+| Entrance close-up | 04254, 04255 | Tamil logo and glass entrance | "Find us" shot |
+| Godown and delivery | **04256**, 04257 | Container truck in the yard; unloading boxes | Free delivery |
+| Bathroom display bays (portrait) | 04299–04330 | 9 bays, listed below; a "Dali Ceramico · Where Wisdom Shapes Spaces" strip at the bottom | Clean, well lit |
+
+The 9 bays (best shot first):
+
+1. Grey marble, ivory centre panel, WC: **04299**, 04300, 04301
+2. Black-and-gold marble, cream centre: **04302**, 04303–04305
+3. White marble, black cloud-marble feature, wooden X vanity with vessel basin: **04306**, 04307, 04308
+4. Dark glossy wood-grain, white centre: **04310**, 04309, 04311
+5. Blue-grey onyx, pedestal basin and chrome tap (close-ups): **04312**, 04313
+6. Ivory onyx with a pastel leaf decor strip: **04314**, 04315–04318
+7. Grey marble with a lotus decor strip: **04319**, 04320–04323
+8. Ivory with a black-marble centre strip: **04325**, 04324, 04326
+9. Charcoal and beige textured linear tiles: **04329**, 04327, 04328, 04330
+
+### Videos (46; vertical unless marked 16:9)
+
+| Group | Clips | What's in them |
+|---|---|---|
+| **Evening walkthrough (16:9)** | **C3362** (32 s), **C3363**, **C3364**, **C3360**, **C3361** | Through the glass doors with warm lights, the lobby with the Murugan painting, the bathware aisle with staff helping customers, the main tile aisle, the wood-look floor area. C3363 and C3364 are smooth wide aisle shots |
+| Delivery | **C3315**, **C3316**, C3317, C3318, C3319, **C3320**, **C3328** | Workers lifting tile boxes off a lorry and out of a container; container lorry in the yard; a small truck loaded at the shopfront (C3328) |
+| Arrival and lobby | **C3321**, **C3322**, **C3323**, C3353 | Walk-in from the road under the logo emblem; the lobby with the patterned floor, Skanda logo and reception; staff at the glass door (C3353) |
+| Staff at work | **C3324**, **C3354** | Staff and customers round the lounge tables by the front glass |
+| Aisles | **C3325**, C3327, **C3330**, C3333, **C3334**, **C3335**, C3355 | Long aisles of wall bays and floor displays; customers walking through (C3334, C3335) |
+| Staff with customers | C3336, **C3337**, **C3338**, C3339 | A staff member and a woman colleague showing wall tiles to two customers |
+| Displays | C3314 (lotus decor bay), C3326 (wall-tile bays), C3340 (lit large-slab panels), C3342 (bathroom bay), C3356, C3357 (bays) | Detail and B-roll |
+| Slab racks | C3344, C3346–C3352 | Large-slab sliding racks ("Where Technology Transforms Your Space"); C3352 pulls out a slab |
+| Shopfront | C3329 | Facade with the lorry passing |
+| Pooja corner | C3358, C3359 | Murugan and Tanjore paintings in the bathware area |
+
+---
+
+## Shoot 3: C.S. Engineering office and building, 24 Nov 2026
+
+**Still downloading.** The Google Drive "skanda" folder this comes from holds 243 items, running on to at least C3558 (clips and their `M01.XML` files, dated 24–25 Nov). Only C3419–C3449 had arrived when this was written; review the rest when they land and extend this section.
+
+24 vertical clips in the root of `Skanda Photos and Videos\`, filmed 12:31–13:05 at one place. The signboard reads "C.S. Engineering (Spares Exports) · Surya Civil UP (Civil & Road Contractors) · S.R.S. Trust Office". Confirm the names with the client.
+
+| # | Clips | What's in them |
+|---|---|---|
+| J1 Testimonial | **C3420** (2 min 3 s), **C3423** (63 s), C3419 (23 s); C3421, C3422 are under 2 s | Man in a white shirt at a dark office desk, portrait photos on the wall. Sound is quieter than shoot 2 (about −26 dB average): raise it about 8–10 dB when exporting |
+| J2 Signboard | C3424–C3427 | The name board in front of the building's pink-brown cladding |
+| J3 Brick-look boundary wall | **C3429**, C3428, C3430 | Red brick-look cladding on a low outside wall (elevation or outdoor wall tiles) |
+| J4 Kitchen | **C3434**, **C3435**, C3438–C3441 | Large L-shaped kitchen: ivory glossy wall tiles, black granite counter, grey cabinets, glossy beige floor |
+| J5 Empty rooms | C3442, C3443, C3446–C3449 | Bare rooms and corridor with a glossy beige floor, freshly finished |
+
+---
+
+## Shoot 2: testimonials and projects, 3–4 Dec 2026
+
+Grouped by place and time. Names come from signboards in the footage; confirm each with the client before publishing.
+
+### Places and testimonials
+
+| # | Place | Clips | Photos | Testimonial | B-roll and what's tiled |
+|---|---|---|---|---|---|
+| A | **Aero Engineers and Builders** (builder's office), 3 Dec | C3785–C3788 | — | **C3785** (2 min 24 s), builder seated at his desk | Awards shelf (C3786); a Sri Skanda staff member in a teal uniform hands him a framed gift (C3788) |
+| B | **Memorial hall and home** (yellow "Guru Pooja Vizha" banner; gate banner names a Swami Sachidananda memorial), 3 Dec | C3789–C3809 | 05715–05718 | **C3791** (72 s, man in white shirt, black trousers), **C3797** (3 min 23 s, man in white shirt, cream trousers), both in front of the stage | Large hall floor from the balcony (C3793–C3796, 05715, 05716; C3796 is 16:9); granite staircase (C3792); terrazzo-look bathrooms (C3798, C3799); dining hall with patterned floor (C3805–C3809); building and courtyard pavers (C3803, C3804); donor name boards on doors (C3800–C3802). Photos 05717–05718: the teal-uniform staff member presents a framed gift to the two speakers |
+| C | **Sulur Town Panchayat commercial complex**, 3 Dec | C3810–C3813 | — | — | Corridor and stair tiles, shopfronts |
+| D | Office with deity pictures, 4 Dec | C3814–C3817 | — | **C3817** (73 s), older man in white shirt at a desk; C3815 (14 s) | — |
+| E | Two men standing, 4 Dec | C3818–C3820 | — | **C3820** (58 s), older man in a striped shirt with a bearded man in a cream shirt (the bearded man also appears with staff in shoot 1, C3337–C3339) | — |
+| F | **NR Mahal A/C** (wedding hall), 4 Dec | C3821–C3837 | — | **C3822** (72 s), man at a table; more answers in C3824–C3828 (10–17 s each) | Building front with paved forecourt (C3829–C3834), stone steps (C3835), empty hall with marble-look floor (C3836, C3837) |
+| G | Home 1, 4 Dec | C3838–C3854 | 05733–05739 | **C3838–C3840** (12–16 s each), man in a yellow shirt on a sofa | House exterior (05733, 05734); bedroom, onyx-look floor (C3841–C3844, 05737); bathroom, blue-grey onyx walls and dark floor (C3845, C3846, 05735, 05736); kitchen, black granite counter and beige marble walls (C3847–C3849, 05738, 05739); staircase, granite treads and grey floor (C3850–C3852); textured wall tiles (C3853); stone-look cladding on an outside wall (C3854) |
+| H | Home 2, 4 Dec | C3855–C3873 | 05740–05746 | **C3856** (31 s) plus C3855, C3858, C3859, C3862 (18–21 s), woman in a purple churidar on her sofa; C3857, C3860, C3861 are short | Living room with a large glossy marble-look floor and marble TV wall (C3867–C3873, 05740–05742); kitchen with statuario walls and black granite (C3863–C3865, 05744–05746); black granite staircase (C3866, 05743) |
+| I | Man in a cream shirt, 4 Dec, evening | C3874–C3876 | 05747 | **C3875** (52 s), standing by a road with new houses; C3874 indoors against a stone-look wall | Photo 05747: a house under construction |
+
+### Other photos from shoot 2
+
+| Files | What it shows |
+|---|---|
+| 05719–05723 | The teal-uniform staff member standing in a green field, looking out (portrait style; who he is is still to confirm) |
+| **05725–05732** | A family choosing tiles in the showroom with a staff member, by the floor display tables (3 Dec evening) |
+
+---
+
+## Logo
+
+`Files\Logo\` holds 9 PNG versions (2420–2836 px, transparent), the same files as `docs/Files/Logo/`. No SVG yet, so `DECISIONS.md` → Logo still applies.
+
+| File | Look | Use on |
+|---|---|---|
+| `Group 108.png` | Boxed; gold mark, ivory SKANDA, gold TRADERS, "People's Trust", "Tiles · Granite · Bathware" | Green backgrounds (header, footer, bands) |
+| `Group 108 no border.png` | No box; white SKANDA, gold lines either side of "People's Trust" | Green backgrounds where the box is too heavy |
+| `Group 111.png` / `Group 112.png` | No box; 112 adds "Tiles · Granite · Bathware" | Green backgrounds, compact spots (header) |
+| `Group 108 white.png` | Boxed; pure white SKANDA and lines (108 uses ivory) | Green or dark photo backgrounds |
+| `Group 108-1.png` | Boxed, green SKANDA, gold elsewhere | **Ivory / light backgrounds** (print view, My Selection print) |
+| `All gold.png` | Boxed, all gold | Green only (gold text is allowed only on green) |
+| `Group 108-2.png` | Boxed, one colour ivory | Over photos, watermark |
+| `Group 108-3.png` | Boxed, one colour charcoal | Light backgrounds, print, single-colour uses |
+
+---
+
+## Placement by page
+
+"S1" is shoot 1 (showroom), "S2" is shoot 2 (testimonials and projects), "S3" is shoot 3 (C.S. Engineering).
+
+### Home
+
+| Section | Use | Notes |
+|---|---|---|
+| 01 Hero | Keep the "Try a floor" images | That feature needs the same room with 3 floors, which real photos can't give. Alternative: S2 living room 05740 or an S1 aisle still, and drop the floor swap. The user's choice |
+| 02 Shop by category | Tiles: S2 05740 (living room floor). Bathware: S1 04306 or 04312. Granite: S2 05743 (granite stairs) or 05738 (granite counter). Adhesives: S1 C3316 still (tile boxes being unloaded) | Adhesives has no product shot yet |
+| 03 Shop by space | Living room: 05740. Bedroom: 05737. Kitchen: 05744. Bathroom: 05735 (real home) or S1 bay 04314. Parking: still from C3829 (NR Mahal paved forecourt). Elevation: still from C3854 (stone cladding) or 05733. Outdoor: still from C3803 (courtyard pavers) or S3 C3429 (brick-look wall). Kitchen alternative: S3 C3434 still | All seven spaces now have a real image |
+| 04 3D Visualizer band | No change | Before/after slider still needs the AI images |
+| 06 Why Sri Skanda ("People's Trust" frame) | S2 05727 or 05729 (family choosing with staff), or S1 C3337 still | Fits "Choose with people you can trust" |
+| 07 Brands | Real brands seen: Dali Ceramico, Oragress, KAG Tiles, JSW | Confirm the list and get logo files |
+| 08 Real homes | Large photo: S2 05740 (Home 2 living room). Review cards: short quotes from the testimonials (A, B, F, G, H, I, J) | "Shop this look" needs the collection names used in each home |
+| 09 Visit our showroom | Optional: S1 04243 (shopfront) beside the map | Not in the brief |
+
+### Gallery
+
+| Tab | Use |
+|---|---|
+| Projects | One project per place: **Home 2** (05740–05746: living, kitchen, stairs), **Home 1** (05733–05739: exterior, bedroom, bathroom, kitchen), **NR Mahal** (C3829–C3837 stills: front, forecourt, hall), **Memorial hall** (05715, C3805 dining hall, C3792 stairs), **Sulur commercial complex** (C3810, C3811 stills), **C.S. Engineering building** (S3: kitchen C3434/C3435, rooms C3442/C3449, brick-look wall C3429). Each needs an area name and the tiles used |
+| Showroom | Front: S1 04242. Grid: S1 bays (04299, 04302, 04306, 04310, 04312, 04314, 04319, 04325, 04329), lobby (C3322 still), slab racks (C3344 still), lit panels (C3340 still). **Walkthrough video (16:9):** C3360/C3361 → C3362 → C3363/C3364, 60–90 s. A **vertical cut** for phones from C3321, C3322, C3325, C3330, C3334, C3337, C3352 |
+| Reviews | **Video testimonials** (vertical, open in the modal): A C3785, B C3791 and C3797, D C3817, E C3820, F C3822, G C3838–C3840, H C3856 (+C3855, C3858, C3859, C3862), I C3875, J (S3) C3420 and C3423. Each needs the speaker's name and area. Trim the long ones (B C3797 is 3 min 23 s, J C3420 is 2 min 3 s) to 30–60 s highlights |
+
+### About
+
+| Section | Use | Notes |
+|---|---|---|
+| 01 Hero (founder/team, "People's Trust") | Interim: S1 C3324 or C3354 still (staff and customers at the lounge tables) | No posed founder or team photo yet |
+| 04 How we help | Product selection: S2 05729 (family choosing). Free delivery: S1 C3316 / C3320 stills or 04256. Laying support: S2 C3850 (finished staircase) | |
+| 06 The people | Hidden until portraits arrive | Uniformed staff appear in S1 C3353, C3337 and S2 05717, but there are no portraits |
+| 07 Our showroom (1 tall + 2 stacked) | Tall: S1 bay 04314. Stacked: S1 04243 (shopfront) and C3322 still (lobby) | |
+
+### Collection, product and other pages
+
+| Page | Use |
+|---|---|
+| Collection · "See it laid" | Real rooms from S2 once the client names the collection in each (e.g. the Home 2 living floor, the Home 1 bathroom onyx); the S1 bays likewise |
+| Bathware product pages | S1 04312, 04313 (pedestal basin and tap), 04306 (vessel basin). In-room shots, not plain product shots |
+| Granite product pages | S2 05743, C3866 (black granite stairs), 05738 (kitchen counter), C3850 (granite treads); S3 C3435 (long black granite counter) |
+| Contact | Optional: S1 04254 (entrance) as a "find us" photo; not in the brief |
+| Site-wide | Logo files above |
+
+---
+
+## Still missing
+
+- Who the people are: the teal-uniform staff member (S2 05717–05723), the bearded man (S1 C3337–C3339, S2 C3820), the founder, and each testimonial speaker's name and area.
+- A posed team photo and staff portraits (About → The people).
+- The tile collections and codes used in each project and display bay.
+- A JSW adhesive product shot.
+- Brand logo files (Dali Ceramico, Oragress, KAG, JSW, Johnson).
+- A logo SVG.
+- The before/after slider images (AI, see `IMAGE-PROMPTS.md`).
