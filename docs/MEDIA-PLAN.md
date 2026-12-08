@@ -155,6 +155,8 @@ Grouped by place and time; each place A–I has its own subfolder, numbered 01�
 
 Placed photos are compressed web masters in `src/assets/photos/`, named after their slot (2400 px long side, or the native 1080 × 1920 for video stills; no camera or GPS data). A real file there replaces the `_temp` stand-in of the same name (`src/lib/photos.ts`).
 
+Sharpness (checked 2026-12-08 on the live site, see `changelogs/2026-12-08.md`): export a photo in the card's own shape (3:4 for space cards). A landscape photo in a portrait card is cropped, shown about 2× wider and comes out soft. Living room (05741) needs a 3:4 re-crop. The kitchen is a video still (1080 px), so it is a little soft at full size but fine at card size; swap it for a camera photo (05739) if it looks soft on a phone.
+
 | Section | Use | Notes |
 |---|---|---|
 | 01 Hero | Keep the "Try a floor" images | That feature needs the same room with 3 floors, which real photos can't give. Alternative: S2 living room 05740 or an S1 aisle still, and drop the floor swap. The user's choice |
