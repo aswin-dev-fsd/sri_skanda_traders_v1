@@ -78,7 +78,7 @@ const floors = heroFloors.map((f) => ({ ...f, src: tempImage(f.image) }));
             </div>
             {
               features.visualizer && (
-                <a class="try-more" href={routes.visualizer} data-try-more>
+                <a class="try-more" href={routes.visualizer}>
                   See more in 3D <Icon name="arrow-right" size={16} />
                 </a>
               )
@@ -257,9 +257,9 @@ const floors = heroFloors.map((f) => ({ ...f, src: tempImage(f.image) }));
     box-shadow: 0 0 0 2px var(--gold);
   }
 
-  /* Takes no space until a chip is tapped, so the card has no empty bottom. */
+  /* Always shown, so the card keeps one height when a chip is tapped (changed 2026-12-08). */
   .try-more {
-    display: none;
+    display: inline-flex;
     align-items: center;
     gap: 6px;
     min-height: 32px;
@@ -267,24 +267,6 @@ const floors = heroFloors.map((f) => ({ ...f, src: tempImage(f.image) }));
     font-size: var(--fs-small);
     font-weight: 600;
     text-decoration: none;
-  }
-
-  :global([data-tried]) .try-more {
-    display: inline-flex;
-    animation: try-more-in var(--dur-ui-slow) var(--ease);
-  }
-
-  @keyframes try-more-in {
-    from {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :global([data-tried]) .try-more {
-      animation: none;
-    }
   }
 </style>
 
@@ -300,7 +282,6 @@ const floors = heroFloors.map((f) => ({ ...f, src: tempImage(f.image) }));
           else layer.setAttribute('aria-hidden', 'true');
         });
         photo.querySelectorAll('[data-floor-chip]').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-        photo.setAttribute('data-tried', '');
       });
     });
   });

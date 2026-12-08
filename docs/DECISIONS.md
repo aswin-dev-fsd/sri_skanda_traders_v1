@@ -66,6 +66,7 @@ All routes live in `routes` in `src/config/site.ts`.
 
 - The hero image sits inside the content width (as in the reference mockup) rather than bleeding to the right edge.
 - The hero is side by side from 1024px so the showroom tablet in landscape sees the headline without scrolling.
+- The hero's "See more in 3D →" link shows from the start, not only after a floor chip is tapped (the brief says it "appears"). The "Try a floor" card then keeps one height. Changed 2026-12-08.
 - Brand links go to `/products?brand=<id>`; until logo files arrive, brands show as green wordmarks.
 - The Visit section's "Request a call back" sends a WhatsApp message, like every other form.
 - Shop by space: on desktop (1024px and wider, fine pointer, motion allowed) the section pins below the header and page scroll moves the cards sideways; prev/next scroll the page by one card. Phones, tablets and reduced motion keep a normal swipe scroller. Added 2026-11-09.
