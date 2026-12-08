@@ -1,0 +1,40 @@
+---
+import { routes } from '@/config/site';
+
+interface Props {
+  standalone?: boolean;
+  area?: string;
+  category?: string;
+}
+const { standalone = false, area, category } = Astro.props;
+---
+<section class="container uploaded-tiles" aria-labelledby="uploaded-tiles-title"
+  data-uploaded-tiles data-standalone={standalone ? '' : undefined} data-area={area} data-category={category}
+  data-contact={routes.contact} hidden={!standalone}>
+  {standalone ? <h1 id="uploaded-tiles-title">Tile catalogue</h1> : <h2 id="uploaded-tiles-title">Browse by tile code</h2>}
+  <p role="status" data-uploaded-status>{standalone ? 'Loading tiles…' : ''}</p>
+  <div class="uploaded-grid" data-uploaded-grid></div>
+  {standalone
+    ? <a class="uploaded-browse" href={routes.tiles}>Back to tiles</a>
+    : <a class="uploaded-browse" data-uploaded-browse href="/tiles/catalogue">View all tile codes</a>}
+</section>
+
+<script>
+  import '@/scripts/uploaded-tiles';
+</script>
+
+<style is:global>
+  .uploaded-tiles { padding-block: 32px; }
+  .uploaded-tiles h2 { font-size: var(--fs-h2); }
+  .uploaded-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr)); gap: 16px; margin-block: 16px; }
+  .uploaded-card { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--beige); border-radius: 10px; background: var(--surface); overflow-wrap: anywhere; }
+  .uploaded-card img, .uploaded-showcase img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--beige); }
+  .uploaded-card small { color: var(--muted); }
+  .uploaded-browse { display: inline-block; margin-block: 12px; text-decoration: underline; }
+  .uploaded-showcase { width: min(100%, 720px); display: grid; gap: 12px; }
+  .uploaded-showcase .uploaded-enquire { justify-self: start; min-height: 44px; padding: 10px 16px; border-radius: 8px; background: var(--green); color: var(--ivory); }
+  .uploaded-photo-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .uploaded-photo-options button { width: 80px; min-height: 48px; padding: 4px; background: var(--surface); border: 1px solid var(--green); cursor: pointer; }
+  .uploaded-photo-options button[aria-pressed="true"] { outline: 2px solid var(--green); outline-offset: 2px; }
+  .uploaded-showcase select { width: fit-content; max-width: 100%; min-height: 44px; }
+</style>

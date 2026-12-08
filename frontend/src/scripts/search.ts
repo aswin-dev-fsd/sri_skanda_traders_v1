@@ -5,6 +5,7 @@
  */
 import Fuse from 'fuse.js';
 import type { SearchEntry } from '@/pages/search-index.json';
+import { tileDetailsUrl, tileRequest, type UploadedTile } from '@/lib/tile-uploads';
 
 const GROUPS: { type: SearchEntry['type']; label: string; max: number }[] = [
   { type: 'collection', label: 'Collections', max: 4 },
@@ -20,9 +21,16 @@ let loading: Promise<Fuse<SearchEntry>> | null = null;
 /** Loads the index once, on first focus, so pages that never search never download it. */
 function index(): Promise<Fuse<SearchEntry>> {
   if (fuse) return Promise.resolve(fuse);
-  loading ??= fetch('/search-index.json')
-    .then((r) => r.json() as Promise<SearchEntry[]>)
-    .then((entries) => {
+  loading ??= Promise.all([
+    fetch('/search-index.json').then((r) => r.json() as Promise<SearchEntry[]>),
+    tileRequest<UploadedTile[]>('catalogue').catch(() => []),
+  ])
+    .then(([staticEntries, tiles]) => {
+      const entries: SearchEntry[] = tiles.map((tile) => ({
+        type: 'colour', title: tile.sku, sub: tile.sku, href: tileDetailsUrl(tile.sku),
+        keywords: `${tile.sku} ${tile.area} ${tile.category}`,
+      }));
+      entries.push(...staticEntries);
       all = entries;
       fuse = new Fuse(entries, {
         keys: [
@@ -35,6 +43,10 @@ function index(): Promise<Fuse<SearchEntry>> {
         minMatchCharLength: 2,
       });
       return fuse;
+    })
+    .catch((error) => {
+      loading = null;
+      throw error;
     });
   return loading;
 }
@@ -65,7 +77,9 @@ function bind(input: HTMLInputElement) {
   const render = async () => {
     const query = input.value.trim();
     if (query.length < 2) return close();
-    const fuzzy = (await index()).search(query, { limit: 30 }).map((r) => r.item);
+    const search = await index().catch(() => null);
+    if (!search) return close();
+    const fuzzy = search.search(query, { limit: 30 }).map((r) => r.item);
     if (input.value.trim() !== query) return; // a newer keystroke has taken over
     // A typed product or colour code ("IM-103") goes straight to the top.
     const code = query.toUpperCase();
@@ -121,7 +135,7 @@ function bind(input: HTMLInputElement) {
     active = -1;
   };
 
-  input.addEventListener('focus', () => void index());
+  input.addEventListener('focus', () => { void index().catch(() => {}); });
   input.addEventListener('input', () => void render());
   input.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowDown') {

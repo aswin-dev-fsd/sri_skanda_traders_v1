@@ -1,6 +1,6 @@
 # Deploying to Vercel
 
-The site is a static Astro build. Vercel builds it from GitHub on every push.
+Vercel builds the Astro frontend from GitHub and runs the tile API as a Node.js Function.
 
 | Branch / event | Vercel environment | URL |
 |---|---|---|
@@ -15,16 +15,16 @@ The site is a static Astro build. Vercel builds it from GitHub on every push.
 
    | Setting | Value |
    |---|---|
-   | Framework Preset | Astro |
+   | Framework Preset | Other |
    | Root Directory | `./` |
    | Build Command | `npm run build` |
-   | Output Directory | `dist` |
+   | Output Directory | `frontend/dist` |
    | Install Command | `npm install` |
    | Node.js Version | 24.x (also pinned in `package.json` → `engines`) |
 
-4. Leave **Environment Variables** empty for now, and click **Deploy**.
+4. Set the tile API variables when connecting Neon. Follow the [backend setup](../backend/README.md), then click **Deploy**.
 
-No adapter is needed: the site is fully static (`output: 'static'`).
+The Astro frontend uses `output: 'static'`. Vercel discovers `api/tiles.mjs` at the repository root.
 
 ## 2. Day-to-day
 
@@ -35,7 +35,7 @@ No adapter is needed: the site is fully static (`output: 'static'`).
 
 ## 3. The launch check
 
-`npm run build` runs `scripts/check-launch.mjs` first. It lists every placeholder business detail in `src/config/site.ts` and every temporary image under `src/assets/_temp/`.
+`npm run build` runs `frontend/scripts/check-launch.mjs` first. It lists placeholder details in `frontend/src/config/site.ts` and temporary images under `frontend/src/assets/_temp/`.
 
 - **Before launch:** it only prints a warning, and the build continues.
 - **At launch:** add the environment variable `LAUNCH_CHECK` = `strict` in **Settings → Environment Variables**, scoped to **Production** only. From then on, a production deploy fails if any placeholder or temporary image is left. Preview deploys still build.
@@ -53,7 +53,7 @@ No adapter is needed: the site is fully static (`output: 'static'`).
 ## 5. Before launch
 
 - [ ] Move the project to **Vercel Pro**. The free Hobby plan is for non-commercial use only.
-- [ ] Fill every placeholder in `src/config/site.ts` and replace every image in `src/assets/_temp/`.
+- [ ] Fill every placeholder in `frontend/src/config/site.ts` and replace every image in `frontend/src/assets/_temp/`.
 - [ ] Set `LAUNCH_CHECK=strict` for Production (step 3), redeploy, and confirm the build passes.
 - [ ] Domain connected and `site` set (step 4).
 - [ ] Run Lighthouse on the production URL (see `DECISIONS.md` → Quality).

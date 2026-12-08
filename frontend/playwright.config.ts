@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
 
 /**
  * Tests run against the production build (`astro build` + `astro preview` on port 4322).
@@ -36,7 +37,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run build && npx astro preview --port ${PORT}`,
+    cwd: fileURLToPath(new URL('..', import.meta.url)),
+    command: `npm run build && npm run preview -- --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

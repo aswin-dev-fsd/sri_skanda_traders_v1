@@ -8,7 +8,7 @@ When a decision changes, edit it here and note the change in that day's changelo
 
 | Area | Decision | Why |
 |---|---|---|
-| Site type | Fully static. No backend. | Enquiry-only site: no prices, cart, checkout or login. ₹0 running cost. |
+| Site type | Astro frontend in `frontend/` and tile upload service in `backend/`. | Public pages are built statically and read uploaded tiles from the API. Customers browse and enquire. Staff sign in to manage SKUs. |
 | Framework | Astro, TypeScript strict mode | SEO pages with clean URLs, minimal JavaScript for the showroom tablet. |
 | Runtime / package manager | Node 24 LTS, npm | |
 | Interactivity | Plain TypeScript in Astro components, plus `nanostores` for shared state | The site is mostly toggles and animations. Shared state is only My Selection (header count, drawer, cards, page). |
@@ -26,8 +26,8 @@ When a decision changes, edit it here and note the change in that day's changelo
 
 | Area | Decision |
 |---|---|
-| Catalogue owner | The developer loads and updates all catalogue data. No CMS. |
-| Catalogue format | One YAML file per collection/product, in Astro content collections, validated by a schema (a missing field fails the build). Tiles in `src/content/tiles/`, products in `src/content/products/`, brands in `src/content/brands.yaml`; allowed filter values in `src/config/catalogue.ts`. How-to: [`CATALOGUE.md`](CATALOGUE.md). |
+| Catalogue owner | The developer and showroom staff can manage and publish uploaded tile SKUs in `/staff/tiles`. The developer maintains build-time catalogue content. |
+| Catalogue format | Uploaded SKUs use Neon Postgres. The existing Astro collections, products, and brands use validated YAML under `frontend/src/content/`. See [tile backend setup](../backend/README.md) and [YAML catalogue](CATALOGUE.md). |
 | Placeholder catalogue | 16 tile collections (4–6 colours each, spread across all spaces, looks and finishes), 8 bathware products (some Johnson, to show the "Authorised Dealer" tag), 4 granite, 2 JSW adhesives. All fictional names, marked `placeholder: true`; brands are `Brand A`–`Brand E` plus the real Johnson and JSW. The launch check lists every placeholder entry. |
 | Images | Stored in the repo and optimised by Astro at build time. Real photos go in `src/assets/photos/` as compressed web masters (2400 px long side, JPEG q82, no camera or GPS data), named after the slot they fill; a real file there replaces the `_temp` stand-in of the same name (`src/lib/photos.ts`, `SitePhoto.astro`). Added 2026-12-08. |
 | Temporary images | Prompts and file names: [`IMAGE-PROMPTS.md`](IMAGE-PROMPTS.md); a missing file shows a placeholder. AI-generated stand-ins for the Home hero "Try a floor" (one living room, 3 floor variants), the Home before/after slider, and 2–3 demo collections. Everything else uses grey labelled boxes, e.g. `[PHOTO: living room, light floor]`. The developer writes the prompts, the user generates the images. All temporary images live in `src/assets/_temp/`. Changed 2026-11-10: free Unsplash stock photos now fill the room, category, collection, project and bathware/adhesive slots, and tile faces, textures, decor tiles and granite are drawn in code from each colour's hex (`scripts/temp-images/`). People, the showroom, the map, videos and the before/after slider stay placeholders. Every slot's hint is kept as alt text and listed in `IMAGE-PROMPTS.md`. |
@@ -60,6 +60,7 @@ All routes live in `routes` in `src/config/site.ts`.
 | Bathware | `/bathware`, `/bathware/sanitary-ware`, `/bathware/faucets`, `/bathware/accessories` |
 | Granite / Adhesives | `/granite`, `/adhesives` |
 | Tile collection / product detail | `/collection/[slug]`, `/product/[slug]` |
+| Uploaded tiles and staff editor | `/tiles/catalogue`, `/tiles/catalogue?sku=<code>`, `/staff/tiles` |
 | Other pages | `/visualizer`, `/my-selection`, `/gallery`, `/about`, `/contact`, `/privacy`, `/terms` |
 
 ## Home page
@@ -81,6 +82,14 @@ All routes live in `routes` in `src/config/site.ts`.
 - Sidebar filters apply instantly on desktop; below 1200px a bottom sheet applies them with "Show N results".
 - Skipped from the brief: skeleton loading cards (the cards are already in the page, so nothing loads) and brand search (only needed above 8 brands).
 - `vercel.json` turns on `cleanUrls`, so `/tiles` serves `tiles.html` on Vercel.
+- Published uploads appear under “Browse by tile code” in the relevant all-tiles, category, and area listings. The uploaded SKU page uses the SKU ID as its public identifier. Drafts stay private. The existing YAML collection content is retained during the catalogue transition.
+
+## Tile uploads
+
+- Staff enter one SKU ID, area, and category at a time. They can add several photos, pick a main photo, and optionally enter exact size-and-finish pairs with photo overrides.
+- The browser makes compressed display JPEGs and retains an uncropped compressed master in Neon for recropping. Publishing requires a main photo. Draft and published snapshots preserve the live photos while staff edit. A failed upload leaves that photo out of the tray until it is successfully retried.
+- Either staff role can publish, archive and restore. The public sites and search read published uploads at request time. Publishing locks the normalized SKU ID. Archived SKU links show that the tile is no longer in the catalogue.
+- Vercel serves the API from a root entry point, with application code and the schema in `backend/`. Staff accounts and database connection are environment configuration. See [backend setup](../backend/README.md).
 
 ## Collection and product pages
 
@@ -230,6 +239,7 @@ Status is updated in the same commit that finishes each task (the commit hash is
 | 13 | Gallery page | ✅ Done · `d29f9ef` |
 | 14 | Search, Showroom mode | ✅ Done · `d8d5089` |
 | 15 | Tests, accessibility and Lighthouse pass | ✅ Done · `3e1a3b8` |
-| 16 | Real photos on the Home page: first 8 slots (see `MEDIA-PLAN.md` → Home) | ✅ Done |
+| 16 | Real photos on the Home page: first 8 slots (see `MEDIA-PLAN.md` → Home) | ✅ Done · `4966cf1` |
+| 17 | Organize frontend and backend, and build staff tile uploads with Neon | ✅ Done |
 
 Unplanned: `5ded719` fix(deploy), launch check made opt-in for Vercel.

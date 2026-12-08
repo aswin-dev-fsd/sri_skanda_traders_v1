@@ -6,6 +6,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Drawer from '@/components/drawers/Drawer.astro';
 import FilterGroups from '@/components/listing/FilterGroups.astro';
 import CollectionCard from '@/components/cards/CollectionCard.astro';
+import UploadedTiles from '@/components/listing/UploadedTiles.astro';
 import ProductCard from '@/components/cards/ProductCard.astro';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import Button from '@/components/ui/Button.astro';
@@ -90,6 +91,8 @@ const roomName = (slug: string) => slug.replace('-', ' ');
       }
     </div>
   </section>
+
+  {isTiles && <UploadedTiles area={listing.fixed.space} category={listing.fixed.category} />}
 
   <div
     class="container layout"

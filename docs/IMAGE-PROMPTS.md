@@ -20,7 +20,7 @@ Every `[PHOTO: …]` slot keeps its hint: as the image's alt text, as the placeh
 
 **Replaced by real photos (2026-12-08):** Home Shop by category Tiles and Granite, and Shop by space Living room, Kitchen, Bathroom, Parking and Elevation. Their stand-ins are removed; the real photos are in `src/assets/photos/` (a real file there wins over a `_temp` file of the same name). Home Real homes now uses `src/assets/photos/real-homes-featured.jpg`; `photos/project-1.jpg` below still serves Gallery project 1. Which photo went where: `MEDIA-PLAN.md`.
 
-**Stock photos** (Unsplash License: free to use, no attribution required). Listed in `scripts/temp-images/photos.json`; `node scripts/temp-images/download-photos.mjs` re-downloads any that are missing. They stand in for the client's photos only: none of them shows the client's homes, showroom or products.
+**Stock photos** (Unsplash License: free to use, no attribution required). Listed in `frontend/scripts/temp-images/photos.json`. Run `node frontend/scripts/temp-images/download-photos.mjs` from the repository root to re-download missing photos. The photos are stand-ins for the client's homes, showroom and products.
 
 | File in `src/assets/_temp/` | Used on | Hint (what the real photo should show) | Source |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Every `[PHOTO: …]` slot keeps its hint: as the image's alt text, as the placeh
 | `products/jsw-tile-adhesive-t1.jpg` | JSW Tile Adhesive T1 product | JSW Tile Adhesive T1, product shot (bag) | [Unsplash](https://unsplash.com/photos/LyQi9DS7AEg) |
 | `products/jsw-stone-adhesive-s2.jpg` | JSW Stone Adhesive S2 product | JSW Stone Adhesive S2, product shot (bag) | [Unsplash](https://unsplash.com/photos/MlXFL3VBOhQ) |
 
-**Drawn in code** by `node scripts/temp-images/draw-tiles.mjs`, from each colour's hex (re-run it after adding or changing colours):
+Run `node frontend/scripts/temp-images/draw-tiles.mjs` from the repository root after adding or changing colour hex values.
 
 | Files | Used on | Hint |
 |---|---|---|

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Website for Sri Skanda Traders, a tiles, granite and bathware showroom in Sulur, Coimbatore. Static Astro site, enquiry-only (no prices, cart or login), deployed on Vercel.
+Sri Skanda Traders showroom website. The Astro frontend is in `frontend/` and the Neon tile upload service is in `backend/`. The public site is enquiry-only.
 
 ## Sources of truth
 
@@ -9,6 +9,7 @@ Website for Sri Skanda Traders, a tiles, granite and bathware showroom in Sulur,
 - **Reference Home mockup**: [`docs/Files/Website prompts/Sri Skanda Home Mockup – Home page ( reference ).html`](docs/Files/Website%20prompts/Sri%20Skanda%20Home%20Mockup%20–%20Home%20page%20(%20reference%20).html). Visual reference only; its code is a design-tool bundle.
 - **Temporary 3D visualizer**: [`docs/tessera_360_3d_home_interior_tile_visualizer_temporary.html`](docs/tessera_360_3d_home_interior_tile_visualizer_temporary.html).
 - **Parked issues**: [`docs/REVIEW-LATER.md`](docs/REVIEW-LATER.md). Known problems waiting on a decision. Check it before touching a page it names; don't fix an entry unless the user asks.
+- **Tile backend**: [`backend/README.md`](backend/README.md). Read it for staff uploads, database setup, and deployment.
 
 When the brief and `DECISIONS.md` disagree, `DECISIONS.md` wins.
 
@@ -29,7 +30,7 @@ Work one task at a time, in the order listed in `DECISIONS.md`.
 ## Rules
 
 - Ask before adding any npm package not named in `DECISIONS.md`.
-- Every temporary image goes in `src/assets/_temp/`; every business detail (phone, WhatsApp, email, address, hours) comes from `src/config/site.ts`. The production build guard depends on both.
+- Place temporary site images in `frontend/src/assets/_temp/`. Read business details from `frontend/src/config/site.ts`. The production build guard checks both locations.
 - Animate only `opacity` and `transform`, with the easing `cubic-bezier(.22,1,.36,1)`, and give every animation a `prefers-reduced-motion` fallback.
 - Gold `#D4AF37` text appears only on green backgrounds.
 - Write UI copy from the brief's voice rules (Prompt 00, "Voice & Copy").

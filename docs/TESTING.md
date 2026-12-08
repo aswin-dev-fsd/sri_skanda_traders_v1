@@ -3,7 +3,7 @@
 ```bash
 npm test            # everything: unit + flows + accessibility, at desktop, tablet and phone sizes
 npm run test:unit   # just the pure functions (fast, no browser)
-npx playwright test --project=desktop tests/e2e/listing.spec.ts   # one file, one size
+npm test -- --project=desktop tests/e2e/listing.spec.ts   # one file, one size
 ```
 
 The first run needs the test browser: `npx playwright install chromium`.
@@ -35,7 +35,7 @@ WhatsApp is never actually opened: the tests capture `window.open` and read the 
 
 ## CI
 
-`.github/workflows/test.yml` runs `npx playwright test` on every push to `main` and on pull requests. Failed runs upload traces (`npx playwright show-trace <file>` to replay).
+`.github/workflows/test.yml` runs `npm test` on every push to `main` and on pull requests. Failed runs upload traces (`npx playwright show-trace <file>` to replay).
 
 ## Lighthouse
 
