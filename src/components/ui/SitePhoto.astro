@@ -1,15 +1,15 @@
 ---
-// A temporary photo from src/assets/_temp/ (see docs/IMAGE-PROMPTS.md), or the labelled
-// "[PHOTO: …]" placeholder when that file does not exist. The label stays as the photo's alt
-// text, so the hint for the real photo is kept either way.
+// A photo slot: the client's real photo from src/assets/<name> (see docs/MEDIA-PLAN.md), else the
+// temporary stand-in of the same name (see docs/IMAGE-PROMPTS.md), else the labelled
+// "[PHOTO: …]" placeholder. The label is the alt text in every case.
 import { Image } from 'astro:assets';
 import PhotoPlaceholder from '@/components/ui/PhotoPlaceholder.astro';
-import { tempImage } from '@/lib/temp-images';
+import { sitePhoto } from '@/lib/photos';
 
 interface Props {
-  /** Path inside src/assets/_temp/ without extension, e.g. "photos/space-kitchen". */
+  /** Path inside src/assets/ without extension, e.g. "photos/space-kitchen". */
   name: string;
-  /** What the real photo should show; alt text and placeholder label. */
+  /** What the photo shows; alt text and placeholder label. */
   label: string;
   /** Placeholder background when there is no file. */
   face?: string;
@@ -20,7 +20,7 @@ interface Props {
 }
 
 const { name, label, face, widths = [400, 640, 960, 1280], sizes = '100vw', loading = 'lazy', class: className } = Astro.props;
-const src = tempImage(name);
+const src = sitePhoto(name);
 ---
 
 {

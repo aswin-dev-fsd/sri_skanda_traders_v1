@@ -18,6 +18,8 @@ Any of `.png`, `.jpg` or `.webp` works. Landscape 3:2 crops well to the 7:5 desk
 
 Every `[PHOTO: …]` slot keeps its hint: as the image's alt text, as the placeholder label wherever no image exists yet, and in the tables below. A real photo for a slot must show what its hint says.
 
+**Replaced by real photos (2026-12-08):** Home Shop by category Tiles and Granite, and Shop by space Living room, Kitchen, Bathroom, Parking and Elevation. Their stand-ins are removed; the real photos are in `src/assets/photos/` (a real file there wins over a `_temp` file of the same name). Home Real homes now uses `src/assets/photos/real-homes-featured.jpg`; `photos/project-1.jpg` below still serves Gallery project 1. Which photo went where: `MEDIA-PLAN.md`.
+
 **Stock photos** (Unsplash License: free to use, no attribution required). Listed in `scripts/temp-images/photos.json`; `node scripts/temp-images/download-photos.mjs` re-downloads any that are missing. They stand in for the client's photos only: none of them shows the client's homes, showroom or products.
 
 | File in `src/assets/_temp/` | Used on | Hint (what the real photo should show) | Source |
@@ -25,16 +27,9 @@ Every `[PHOTO: …]` slot keeps its hint: as the image's alt text, as the placeh
 | `home/hero-floor-1.jpg` | Home hero, Try a floor: Ivory Marble | living room with a calm, light floor (Ivory Marble) | [Unsplash](https://unsplash.com/photos/Hu_6KP4m9xA) |
 | `home/hero-floor-2.jpg` | Home hero, Try a floor: Oak Plank | living room with an Oak Plank floor | [Unsplash](https://unsplash.com/photos/tvnGJ7qFink) |
 | `home/hero-floor-3.jpg` | Home hero, Try a floor: Concrete Grey | living room with a Concrete Grey floor | [Unsplash](https://unsplash.com/photos/ItaT_nUcBb8) |
-| `photos/space-living-room.jpg` | Home Shop by space: Living room | living room with tiles | [Unsplash](https://unsplash.com/photos/7xO9KdlidDY) |
 | `photos/space-bedroom.jpg` | Home Shop by space: Bedroom | bedroom with tiles | [Unsplash](https://unsplash.com/photos/OQWpRTq38QQ) |
-| `photos/space-kitchen.jpg` | Home Shop by space: Kitchen | kitchen with tiles | [Unsplash](https://unsplash.com/photos/rjjAKAp0KSw) |
-| `photos/space-bathroom.jpg` | Home Shop by space: Bathroom | bathroom with tiles | [Unsplash](https://unsplash.com/photos/Aac7IlKnYX8) |
-| `photos/space-parking.jpg` | Home Shop by space: Parking; Parking Shield collection | parking with tiles | [Unsplash](https://unsplash.com/photos/f-DL8K5SYY0) |
-| `photos/space-elevation.jpg` | Home Shop by space: Elevation | elevation with tiles | [Unsplash](https://unsplash.com/photos/Ai0KX-4jcHs) |
 | `photos/space-outdoor.jpg` | Home Shop by space: Outdoor | outdoor with tiles | [Unsplash](https://unsplash.com/photos/9tQLVo_YIuc) |
-| `photos/category-tiles.jpg` | Home Shop by category: Tiles | living room with large-format floor tiles | [Unsplash](https://unsplash.com/photos/Hu_6KP4m9xA) |
 | `photos/category-bathware.jpg` | Home Shop by category: Bathware | bathroom with bathware | [Unsplash](https://unsplash.com/photos/1AF5hP6F4tI) |
-| `photos/category-granite.jpg` | Home Shop by category: Granite | kitchen with a granite counter | [Unsplash](https://unsplash.com/photos/ds3h6pJye7Q) |
 | `photos/category-adhesives.jpg` | Home Shop by category: Adhesives | tiles being laid with adhesive | [Unsplash](https://unsplash.com/photos/c2thq3SXJiA) |
 | `photos/room-calacatta-gold.jpg` | Calacatta Gold collection hero and card | living room with Calacatta Gold tiles | [Unsplash](https://unsplash.com/photos/Hu_6KP4m9xA) |
 | `photos/room-concrete-grey.jpg` | Concrete Grey collection hero and card | living room with Concrete Grey tiles | [Unsplash](https://unsplash.com/photos/hqGXP136_Qc) |
@@ -52,7 +47,7 @@ Every `[PHOTO: …]` slot keeps its hint: as the image's alt text, as the placeh
 | `photos/room-subway-ivory.jpg` | Subway Ivory collection hero and card | kitchen with Subway Ivory tiles | [Unsplash](https://unsplash.com/photos/El8evy6XLmw) |
 | `photos/room-terrazzo-sand.jpg` | Terrazzo Sand collection hero and card | bathroom with Terrazzo Sand tiles | [Unsplash](https://unsplash.com/photos/f61KO4nDeJA) |
 | `photos/room-travertine-beige.jpg` | Travertine Beige collection hero and card | living room with Travertine Beige tiles | [Unsplash](https://unsplash.com/photos/5pM6fWttKSw) |
-| `photos/project-1.jpg` | Gallery project 1 (living room); Home Real homes | living room in a finished home / finished living room in a customer's home | [Unsplash](https://unsplash.com/photos/p_9w69xML7o) |
+| `photos/project-1.jpg` | Gallery project 1 (living room) | living room in a finished home | [Unsplash](https://unsplash.com/photos/p_9w69xML7o) |
 | `photos/project-2.jpg` | Gallery project 2 (kitchen) | kitchen in a finished home | [Unsplash](https://unsplash.com/photos/cr9lw1G90As) |
 | `photos/project-3.jpg` | Gallery project 3 (bathroom) | bathroom in a finished home | [Unsplash](https://unsplash.com/photos/8yVQvIeO4t8) |
 | `photos/project-4.jpg` | Gallery project 4 (bedroom) | bedroom in a finished home | [Unsplash](https://unsplash.com/photos/nLTk9N2eg2U) |

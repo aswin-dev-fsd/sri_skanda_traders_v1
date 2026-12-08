@@ -29,7 +29,7 @@ When a decision changes, edit it here and note the change in that day's changelo
 | Catalogue owner | The developer loads and updates all catalogue data. No CMS. |
 | Catalogue format | One YAML file per collection/product, in Astro content collections, validated by a schema (a missing field fails the build). Tiles in `src/content/tiles/`, products in `src/content/products/`, brands in `src/content/brands.yaml`; allowed filter values in `src/config/catalogue.ts`. How-to: [`CATALOGUE.md`](CATALOGUE.md). |
 | Placeholder catalogue | 16 tile collections (4–6 colours each, spread across all spaces, looks and finishes), 8 bathware products (some Johnson, to show the "Authorised Dealer" tag), 4 granite, 2 JSW adhesives. All fictional names, marked `placeholder: true`; brands are `Brand A`–`Brand E` plus the real Johnson and JSW. The launch check lists every placeholder entry. |
-| Images | Stored in the repo and optimised by Astro at build time. |
+| Images | Stored in the repo and optimised by Astro at build time. Real photos go in `src/assets/photos/` as compressed web masters (2400 px long side, JPEG q82, no camera or GPS data), named after the slot they fill; a real file there replaces the `_temp` stand-in of the same name (`src/lib/photos.ts`, `SitePhoto.astro`). Added 2026-12-08. |
 | Temporary images | Prompts and file names: [`IMAGE-PROMPTS.md`](IMAGE-PROMPTS.md); a missing file shows a placeholder. AI-generated stand-ins for the Home hero "Try a floor" (one living room, 3 floor variants), the Home before/after slider, and 2–3 demo collections. Everything else uses grey labelled boxes, e.g. `[PHOTO: living room, light floor]`. The developer writes the prompts, the user generates the images. All temporary images live in `src/assets/_temp/`. Changed 2026-11-10: free Unsplash stock photos now fill the room, category, collection, project and bathware/adhesive slots, and tile faces, textures, decor tiles and granite are drawn in code from each colour's hex (`scripts/temp-images/`). People, the showroom, the map, videos and the before/after slider stay placeholders. Every slot's hint is kept as alt text and listed in `IMAGE-PROMPTS.md`. |
 | Real photos and videos | The client's three shoots (showroom, 18 Nov 2026; projects, three testimonials and the showroom, 24 Nov 2026; testimonials and projects, 3–4 Dec 2026) are catalogued, with a placement for every page, in [`MEDIA-PLAN.md`](MEDIA-PLAN.md). The source files stay outside the repo; only resized exports go in. Added 2026-12-05: the user confirmed the site may show recognisable people, third-party brand signage (including the KAG celebrity and offer banners) and the showroom notices seen in the footage. Prices and offers still stay off the site. |
 | Business details | Phone, WhatsApp number, email, address, hours and map link are placeholders in `src/config/site.ts`. |
@@ -228,6 +228,7 @@ Status is updated in the same commit that finishes each task (the commit hash is
 | 12 | About page | ✅ Done · `7c3efa7` |
 | 13 | Gallery page | ✅ Done · `d29f9ef` |
 | 14 | Search, Showroom mode | ✅ Done · `d8d5089` |
-| 15 | Tests, accessibility and Lighthouse pass | ✅ Done |
+| 15 | Tests, accessibility and Lighthouse pass | ✅ Done · `3e1a3b8` |
+| 16 | Real photos on the Home page: first 8 slots (see `MEDIA-PLAN.md` → Home) | ✅ Done |
 
 Unplanned: `5ded719` fix(deploy), launch check made opt-in for Vercel.

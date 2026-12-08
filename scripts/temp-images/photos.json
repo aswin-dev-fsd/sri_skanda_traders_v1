@@ -23,46 +23,11 @@
       "hint": "living room with a Concrete Grey floor"
     },
     {
-      "name": "photos/space-living-room",
-      "id": "1786995879282-26cb50e30ace",
-      "page": "https://unsplash.com/photos/7xO9KdlidDY",
-      "usedFor": "Home Shop by space: Living room",
-      "hint": "living room with tiles"
-    },
-    {
       "name": "photos/space-bedroom",
       "id": "1721216621040-7affb36692b0",
       "page": "https://unsplash.com/photos/OQWpRTq38QQ",
       "usedFor": "Home Shop by space: Bedroom",
       "hint": "bedroom with tiles"
-    },
-    {
-      "name": "photos/space-kitchen",
-      "id": "1722605090433-41d1183a792d",
-      "page": "https://unsplash.com/photos/rjjAKAp0KSw",
-      "usedFor": "Home Shop by space: Kitchen",
-      "hint": "kitchen with tiles"
-    },
-    {
-      "name": "photos/space-bathroom",
-      "id": "1620626011761-996317b8d101",
-      "page": "https://unsplash.com/photos/Aac7IlKnYX8",
-      "usedFor": "Home Shop by space: Bathroom",
-      "hint": "bathroom with tiles"
-    },
-    {
-      "name": "photos/space-parking",
-      "id": "1762117360928-1548ff7ab5a2",
-      "page": "https://unsplash.com/photos/f-DL8K5SYY0",
-      "usedFor": "Home Shop by space: Parking; Parking Shield collection",
-      "hint": "parking with tiles"
-    },
-    {
-      "name": "photos/space-elevation",
-      "id": "1689649539122-a2ef8d486b03",
-      "page": "https://unsplash.com/photos/Ai0KX-4jcHs",
-      "usedFor": "Home Shop by space: Elevation",
-      "hint": "elevation with tiles"
     },
     {
       "name": "photos/space-outdoor",
@@ -72,25 +37,11 @@
       "hint": "outdoor with tiles"
     },
     {
-      "name": "photos/category-tiles",
-      "id": "1742367539759-6e4fc2e39209",
-      "page": "https://unsplash.com/photos/Hu_6KP4m9xA",
-      "usedFor": "Home Shop by category: Tiles",
-      "hint": "living room with large-format floor tiles"
-    },
-    {
       "name": "photos/category-bathware",
       "id": "1629079447777-1e605162dc8d",
       "page": "https://unsplash.com/photos/1AF5hP6F4tI",
       "usedFor": "Home Shop by category: Bathware",
       "hint": "bathroom with bathware"
-    },
-    {
-      "name": "photos/category-granite",
-      "id": "1703868669362-562283170216",
-      "page": "https://unsplash.com/photos/ds3h6pJye7Q",
-      "usedFor": "Home Shop by category: Granite",
-      "hint": "kitchen with a granite counter"
     },
     {
       "name": "photos/category-adhesives",
@@ -215,8 +166,8 @@
       "name": "photos/project-1",
       "id": "1780427670049-43aa7921e3f0",
       "page": "https://unsplash.com/photos/p_9w69xML7o",
-      "usedFor": "Gallery project 1 (living room); Home Real homes",
-      "hint": "living room in a finished home / finished living room in a customer's home"
+      "usedFor": "Gallery project 1 (living room)",
+      "hint": "living room in a finished home"
     },
     {
       "name": "photos/project-2",
