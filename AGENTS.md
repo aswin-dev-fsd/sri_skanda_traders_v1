@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Sri Skanda Traders showroom website. The Astro frontend is in `frontend/` and the Neon tile upload service is in `backend/`. The public site is enquiry-only.
+Sri Skanda Traders showroom website. The Astro frontend (with the staff admin panel at `/admin`) is in `frontend/`, and the catalogue API, admin users and photo storage code are in `backend/`. The public site is enquiry-only.
 
 ## Sources of truth
 
@@ -9,7 +9,7 @@ Sri Skanda Traders showroom website. The Astro frontend is in `frontend/` and th
 - **Reference Home mockup**: [`docs/Files/Website prompts/Sri Skanda Home Mockup – Home page ( reference ).html`](docs/Files/Website%20prompts/Sri%20Skanda%20Home%20Mockup%20–%20Home%20page%20(%20reference%20).html). Visual reference only; its code is a design-tool bundle.
 - **Temporary 3D visualizer**: [`docs/tessera_360_3d_home_interior_tile_visualizer_temporary.html`](docs/tessera_360_3d_home_interior_tile_visualizer_temporary.html).
 - **Parked issues**: [`docs/REVIEW-LATER.md`](docs/REVIEW-LATER.md). Known problems waiting on a decision. Check it before touching a page it names; don't fix an entry unless the user asks.
-- **Tile backend**: [`backend/README.md`](backend/README.md). Read it for staff uploads, database setup, and deployment.
+- **Catalogue backend**: [`backend/README.md`](backend/README.md). Read it for the admin panel, admin users, photo storage, database setup, and deployment.
 
 When the brief and `DECISIONS.md` disagree, `DECISIONS.md` wins.
 

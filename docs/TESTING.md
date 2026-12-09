@@ -22,6 +22,8 @@ Tests run against the production build (`astro build` + `astro preview` on port 
 | `tests/e2e/search-showroom.spec.ts` | Exact code search → colour page; showroom mode on/remembered/off, New customer clears the list |
 | `tests/e2e/visualizer.spec.ts` | 3D view switched On fills the visualizer frame (embed stubbed) and hides the floating WhatsApp button; Off removes it. The embed's Save reaches My Selection and its Enquire opens the drawer about that tile (stub embed sending the same messages) |
 | `tests/e2e/a11y.spec.ts` | axe WCAG 2.1 AA (serious and critical issues) and no script errors on 11 main pages, desktop and phone |
+| `tests/e2e/tile-uploads.spec.ts` | Admin sign-in, photos uploaded to storage through signed links, crop (new display copy only), draft and publish, the SKU on a tile listing and its page; `/staff/tiles` redirects to `/admin/tiles`. The API and the bucket are stubbed in the browser |
+| `backend/tiles.test.mjs` (`npm run test:backend`) | Sign-in, session cookie and lockout; writes need the admin header and a session; save and publish with the version check; signed upload links, upload checks and recrop; public catalogue; the AWS signing example; Neon requests. Database and storage are stubbed |
 
 Projects: `unit`, `desktop` (1280 × 800), `tablet` (1024 × 768, touch; the showroom size), `phone` (Pixel 7).
 

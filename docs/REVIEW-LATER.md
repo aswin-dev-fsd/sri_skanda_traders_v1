@@ -24,3 +24,13 @@ Issues found but parked on purpose. Nothing here is changed on the site yet. Whe
   - Tile and collection cards: the hover room photo and the tile face. Seen on Products, Tiles, tile pages and the related rows.
   - Home hero on phones: `sizes` is smaller than the cropped hero.
   - Gallery project cards: `sizes` is too small on desktop.
+
+## Type checking does not run under TypeScript 7
+
+*Noted 2026-12-09.*
+
+- **Issue:** `npx astro check` stops with "does not currently support TypeScript 7.0", and plain `tsc` rejects `frontend/tsconfig.json` because TypeScript 7 removed `baseUrl` (and `paths` must start with `./`). The build is unaffected: Vite strips types without checking them.
+- **Options:**
+  - (a) Pin `typescript` to 6 in `package.json` so `astro check` works again.
+  - (b) Stay on 7: drop `baseUrl`, change `paths` to `"@/*": ["./src/*"]`, and add `@astrojs/ts-content-mapper` (a new package, needs approval) for `.astro` files.
+- **Where:** `package.json` (`typescript ^7.0.2`), `frontend/tsconfig.json`.

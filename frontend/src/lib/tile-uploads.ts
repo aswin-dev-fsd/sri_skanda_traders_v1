@@ -1,10 +1,12 @@
+import { apiRequest } from './api';
+
 export interface TileCombination {
   size: string;
   finish: string;
   photo: string | null;
 }
 
-export interface UploadedTile {
+interface TileDetails {
   sku: string;
   area: string;
   category: string;
@@ -13,27 +15,27 @@ export interface UploadedTile {
   combinations: TileCombination[];
 }
 
-export interface StaffTile extends UploadedTile {
+/** A published SKU. `media` maps each photo id to its public image address. */
+export interface UploadedTile extends TileDetails {
+  media: Record<string, string>;
+}
+
+/** Both files of a photo in the admin: the cropped display copy and the uncropped master. */
+export interface StaffPhoto {
+  display: string;
+  master: string;
+}
+
+export interface StaffTile extends TileDetails {
   id: string;
   version: number;
   locked: boolean;
   archived: boolean;
+  media: Record<string, StaffPhoto>;
 }
 
 export const tileDetailsUrl = (sku: string) => `/tiles/catalogue?sku=${encodeURIComponent(sku)}`;
-export const tilePhotoUrl = (id: string, master = false) =>
-  `/api/tiles?action=photo&id=${encodeURIComponent(id)}${master ? '&master=1' : ''}`;
 
-export async function tileRequest<T>(action: string, options?: { data: object }): Promise<T> {
-  const data = options?.data;
-  const response = await fetch(`/api/tiles?action=${action}`, data ? {
-    method: 'POST',
-    headers: data instanceof FormData
-      ? { 'X-Tile-Request': 'staff' }
-      : { 'X-Tile-Request': 'staff', 'Content-Type': 'application/json' },
-    body: data instanceof FormData ? data : JSON.stringify(data),
-  } : {});
-  const body = await response.json();
-  if (!response.ok) throw new Error(body.error ?? 'Try again in a moment.');
-  return body as T;
-}
+/** Published SKUs, or just one when `sku` is given (404 if it is not live). */
+export const fetchCatalogue = (sku?: string) =>
+  apiRequest<UploadedTile[]>('tiles', sku ? `catalogue&sku=${encodeURIComponent(sku)}` : 'catalogue');

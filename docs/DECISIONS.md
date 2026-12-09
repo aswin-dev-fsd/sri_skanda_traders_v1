@@ -8,7 +8,7 @@ When a decision changes, edit it here and note the change in that day's changelo
 
 | Area | Decision | Why |
 |---|---|---|
-| Site type | Astro frontend in `frontend/` and tile upload service in `backend/`. | Public pages are built statically and read uploaded tiles from the API. Customers browse and enquire. Staff sign in to manage SKUs. |
+| Site type | Astro frontend in `frontend/` and catalogue service in `backend/`. | Public pages are built statically and read uploaded tiles from the API. Customers browse and enquire. Staff sign in to manage SKUs. Changed 2026-12-09: staff will manage the whole catalogue from an admin panel (see Admin panel below). |
 | Framework | Astro, TypeScript strict mode | SEO pages with clean URLs, minimal JavaScript for the showroom tablet. |
 | Runtime / package manager | Node 24 LTS, npm | |
 | Interactivity | Plain TypeScript in Astro components, plus `nanostores` for shared state | The site is mostly toggles and animations. Shared state is only My Selection (header count, drawer, cards, page). |
@@ -20,14 +20,14 @@ When a decision changes, edit it here and note the change in that day's changelo
 | Search | Small JSON index of collections, categories and codes, searched with Fuse.js | Suggestions come from catalogue data, not page text. |
 | Map | Static styled map image + "Get directions" link to Google Maps | On-brand, ₹0, no API key or third-party script. |
 | Analytics | None | |
-| Hosting | Vercel | Vercel's free Hobby plan is non-commercial only, so move to Pro before launch. Domain details are still unknown. |
+| Hosting | AWS for production: the whole site, its API and its file storage. Vercel stays as the test deployment until the AWS move (task 22), which also chooses the AWS services. Code stays host-neutral meanwhile: no Vercel-only APIs. Changed 2026-12-09: was Vercel. | The user's choice. Domain details are still unknown. |
 
 ## Content and data
 
 | Area | Decision |
 |---|---|
-| Catalogue owner | The developer and showroom staff can manage and publish uploaded tile SKUs in `/staff/tiles`. The developer maintains build-time catalogue content. |
-| Catalogue format | Uploaded SKUs use Neon Postgres. The existing Astro collections, products, and brands use validated YAML under `frontend/src/content/`. See [tile backend setup](../backend/README.md) and [YAML catalogue](CATALOGUE.md). |
+| Catalogue owner | The developer and showroom staff can manage and publish uploaded tile SKUs in the admin panel (`/admin/tiles`; `/staff/tiles` until 2026-12-09). The developer maintains build-time catalogue content. Changed 2026-12-09: once tasks 18–21 are done, the developer and the client's staff manage the whole catalogue (tile SKUs and collections, bathware, granite, adhesives, brands) in the admin panel. |
+| Catalogue format | Uploaded SKUs use Neon Postgres. The existing Astro collections, products, and brands use validated YAML under `frontend/src/content/`. See [catalogue backend setup](../backend/README.md) and [YAML catalogue](CATALOGUE.md). Changed 2026-12-09: from task 19 everything moves to Neon, with the same fields as today's YAML schema, imported once from the YAML. |
 | Placeholder catalogue | 16 tile collections (4–6 colours each, spread across all spaces, looks and finishes), 8 bathware products (some Johnson, to show the "Authorised Dealer" tag), 4 granite, 2 JSW adhesives. All fictional names, marked `placeholder: true`; brands are `Brand A`–`Brand E` plus the real Johnson and JSW. The launch check lists every placeholder entry. |
 | Images | Stored in the repo and optimised by Astro at build time. Real photos go in `src/assets/photos/` as compressed web masters (2400 px long side, JPEG q82, no camera or GPS data), named after the slot they fill; a real file there replaces the `_temp` stand-in of the same name (`src/lib/photos.ts`, `SitePhoto.astro`). Added 2026-12-08. |
 | Temporary images | Prompts and file names: [`IMAGE-PROMPTS.md`](IMAGE-PROMPTS.md); a missing file shows a placeholder. AI-generated stand-ins for the Home hero "Try a floor" (one living room, 3 floor variants), the Home before/after slider, and 2–3 demo collections. Everything else uses grey labelled boxes, e.g. `[PHOTO: living room, light floor]`. The developer writes the prompts, the user generates the images. All temporary images live in `src/assets/_temp/`. Changed 2026-11-10: free Unsplash stock photos now fill the room, category, collection, project and bathware/adhesive slots, and tile faces, textures, decor tiles and granite are drawn in code from each colour's hex (`scripts/temp-images/`). People, the showroom, the map, videos and the before/after slider stay placeholders. Every slot's hint is kept as alt text and listed in `IMAGE-PROMPTS.md`. |
@@ -60,7 +60,7 @@ All routes live in `routes` in `src/config/site.ts`.
 | Bathware | `/bathware`, `/bathware/sanitary-ware`, `/bathware/faucets`, `/bathware/accessories` |
 | Granite / Adhesives | `/granite`, `/adhesives` |
 | Tile collection / product detail | `/collection/[slug]`, `/product/[slug]` |
-| Uploaded tiles and staff editor | `/tiles/catalogue`, `/tiles/catalogue?sku=<code>`, `/staff/tiles` |
+| Uploaded tiles and admin panel | `/tiles/catalogue`, `/tiles/catalogue?sku=<code>`, `/admin`, `/admin/tiles` (`/staff/tiles` redirects there) |
 | Other pages | `/visualizer`, `/my-selection`, `/gallery`, `/about`, `/contact`, `/privacy`, `/terms` |
 
 ## Home page
@@ -87,9 +87,20 @@ All routes live in `routes` in `src/config/site.ts`.
 ## Tile uploads
 
 - Staff enter one SKU ID, area, and category at a time. They can add several photos, pick a main photo, and optionally enter exact size-and-finish pairs with photo overrides.
-- The browser makes compressed display JPEGs and retains an uncropped compressed master in Neon for recropping. Publishing requires a main photo. Draft and published snapshots preserve the live photos while staff edit. A failed upload leaves that photo out of the tray until it is successfully retried.
+- The browser makes compressed display JPEGs and keeps an uncropped compressed master for recropping. Since task 18 both files go to S3-compatible storage, not Neon (see Admin panel → File storage). Publishing requires a main photo. Draft and published snapshots preserve the live photos while staff edit. A failed upload leaves that photo out of the tray until it is successfully retried.
 - Either staff role can publish, archive and restore. The public sites and search read published uploads at request time. Publishing locks the normalized SKU ID. Archived SKU links show that the tile is no longer in the catalogue.
-- Vercel serves the API from a root entry point, with application code and the schema in `backend/`. Staff accounts and database connection are environment configuration. See [backend setup](../backend/README.md).
+- Vercel serves the API from root entry points (`api/admin.mjs`, `api/tiles.mjs`), with application code and the schema in `backend/`. The database, session secret and storage are environment settings; admin users are in the database (task 18). See [backend setup](../backend/README.md).
+
+## Admin panel
+
+Agreed 2026-12-09. Built in tasks 18–23. Task 18 (done) added `/admin` with sign-in and moved the tile editor to `/admin/tiles`; `/staff/tiles` redirects there.
+
+- **What it manages:** everything in the catalogue: tile SKUs and collections, bathware, granite, adhesives and brands. The current tile-SKU editor moves into it.
+- **Logins:** a users table in Neon. Only the developer adds, disables or resets users, with a command (`npm run admin:user`), not from inside the panel. Passwords are hashed with Node's built-in crypto (scrypt). This replaces the passcode hashes in `TILE_STAFF_ACCOUNTS`. The command prints a generated password once; users cannot choose or change their own. Sessions last 8 hours; a reset, disable or `signout` ends a user's sessions at once. After 5 wrong passwords for one username from one address, or 20 from one address, that address waits 15 minutes.
+- **Delete:** moves an item to a Bin and takes it off the site. It can be restored for 30 days; after that it and its photos are deleted for good.
+- **Going live:** publishing triggers a site rebuild through a deploy-hook address (a host setting), so product pages stay static. The panel shows "Updating site…" until the change is live, about 2 minutes. Several publishes close together cause one rebuild.
+- **File storage:** photos move out of Neon to S3-compatible storage: Cloudflare R2 (free tier) while testing, Amazon S3 in production. One storage module with endpoint, bucket and keys as settings; browsers upload straight to storage with short-lived signed links, so files over the host's request limit still upload. The API then checks each file (it arrived, is a JPEG, is within the size limit) before it can be used. Signing is written with `node:crypto` and checked against AWS's published example, so no AWS package is needed. The bucket is publicly readable and photo files have random, unguessable names; customers load them from the bucket's public address or a CDN, never through the API. A recrop uploads only a new display copy and reuses the original master. Unused photo files stay in storage until the Bin and clean-up (task 20).
+- **Supplier PDF catalogues:** not stored for now. The client's supplier PDFs (18 files, 634 MB, kept outside the repo) carry dealer prices (Oragress) and the wholesaler's own contacts (Gujarat Ceramic), so they never go on the public site. A PDF import assistant (task 23, optional) would read a PDF in the browser, fill draft SKUs (name, size, finish, faces, photo) for staff to check and publish, and drop prices and contact pages. It needs the `pdfjs-dist` package and an AI vision API key, both to be approved before it starts.
 
 ## Collection and product pages
 
@@ -240,6 +251,12 @@ Status is updated in the same commit that finishes each task (the commit hash is
 | 14 | Search, Showroom mode | ✅ Done · `d8d5089` |
 | 15 | Tests, accessibility and Lighthouse pass | ✅ Done · `3e1a3b8` |
 | 16 | Real photos on the Home page: first 8 slots (see `MEDIA-PLAN.md` → Home) | ✅ Done · `4966cf1` |
-| 17 | Organize frontend and backend, and build staff tile uploads with Neon | ✅ Done |
+| 17 | Organize frontend and backend, and build staff tile uploads with Neon | ✅ Done · `f0dc01c` |
+| 18 | Admin foundation: users table and `npm run admin:user`, `/admin` sign-in, S3-compatible storage with direct uploads (R2 for testing), tile photos moved out of Neon | ✅ Done |
+| 19 | Catalogue in Neon: brands, tile collections and colours, products; one-time YAML import; the site build reads from Neon | ⏳ Next |
+| 20 | Admin screens: lists with search and filters, edit forms, photos, draft and publish, Bin with 30-day restore | Planned |
+| 21 | Rebuild on publish: deploy hook, "Updating site…" status, batched rebuilds | Planned |
+| 22 | Move the site, API and storage to AWS | Planned |
+| 23 | PDF import assistant (optional; needs `pdfjs-dist` and an AI API key approved) | Optional |
 
 Unplanned: `5ded719` fix(deploy), launch check made opt-in for Vercel.

@@ -1,14 +1,12 @@
-import { tilePhotoUrl, tileRequest, type StaffTile, type TileCombination } from '@/lib/tile-uploads';
-import { compressTilePhoto } from './tile-photo';
+import { apiRequest } from '@/lib/api';
+import type { StaffPhoto, StaffTile, TileCombination } from '@/lib/tile-uploads';
+import { confirmBeforeSignOut, handleSignedOut, report, signedIn } from './admin-session';
+import { compressTilePhoto, type PreparedPhoto } from './tile-photo';
 
-const signout = document.querySelector<HTMLButtonElement>('[data-signout]')!;
-const login = document.querySelector<HTMLFormElement>('[data-login]')!;
-const workspace = document.querySelector<HTMLElement>('[data-workspace]')!;
 const editor = document.querySelector<HTMLFormElement>('[data-editor]')!;
 const sku = editor.elements.namedItem('sku') as HTMLInputElement;
 const rows = document.querySelector<HTMLUListElement>('[data-rows]')!;
 const empty = document.querySelector<HTMLElement>('[data-empty]')!;
-const message = document.querySelector<HTMLElement>('[data-message]')!;
 const tray = document.querySelector<HTMLElement>('[data-tray]')!;
 const combinations = document.querySelector<HTMLElement>('[data-combinations]')!;
 const fields = document.querySelector<HTMLFieldSetElement>('[data-fields]')!;
@@ -24,16 +22,16 @@ const add = document.querySelector<HTMLButtonElement>('[data-new]')!;
 const photoTemplate = document.querySelector<HTMLTemplateElement>('[data-photo-template]')!;
 const comboTemplate = document.querySelector<HTMLTemplateElement>('[data-combination-template]')!;
 
+interface TrayPhoto extends StaffPhoto {
+  id: string;
+  name: string;
+}
+
 let inventory: StaffTile[] = [];
 let selected: StaffTile | null = null;
-let photos: { id: string; name: string }[] = [];
+let photos: TrayPhoto[] = [];
 let dirty = false;
 let busy = false;
-
-function report(text: string, error = false) {
-  message.textContent = text;
-  message.classList.toggle('is-error', error);
-}
 
 function actions() {
   fields.disabled = busy || Boolean(selected?.archived);
@@ -41,7 +39,6 @@ function actions() {
   publish.disabled = fields.disabled;
   archive.disabled = busy;
   add.disabled = busy;
-  signout.disabled = busy;
   archive.hidden = !selected?.locked;
   archive.textContent = selected?.archived ? 'Restore SKU' : 'Archive SKU';
   rows.querySelectorAll('button').forEach((button) => { button.disabled = busy; });
@@ -54,7 +51,7 @@ async function work(task: () => Promise<void>) {
   try {
     await task();
   } catch (error) {
-    report(error instanceof Error ? error.message : 'Try again in a moment.', true);
+    if (!handleSignedOut(error)) report(error instanceof Error ? error.message : 'Try again in a moment.', true);
   } finally {
     busy = false;
     actions();
@@ -95,7 +92,7 @@ function renderTray(cover: string | null) {
   for (const photo of photos) {
     const card = photoTemplate.content.firstElementChild!.cloneNode(true) as HTMLElement;
     const img = card.querySelector('img')!;
-    img.src = tilePhotoUrl(photo.id);
+    img.src = photo.display;
     img.alt = photo.name;
     card.querySelector('figcaption')!.textContent = photo.name;
     const radio = card.querySelector('input')!;
@@ -106,7 +103,7 @@ function renderTray(cover: string | null) {
       renderTray(coverId() === photo.id ? photos[0]?.id ?? null : coverId());
       dirty = true;
     });
-    card.querySelector<HTMLButtonElement>('[data-crop-photo]')!.addEventListener('click', () => openCrop(photo.id));
+    card.querySelector<HTMLButtonElement>('[data-crop-photo]')!.addEventListener('click', () => openCrop(photo));
     tray.append(card);
   }
   if (!photos.length) tray.textContent = 'No photos added.';
@@ -139,7 +136,9 @@ function open(tile: StaffTile | null) {
   (editor.elements.namedItem('area') as HTMLSelectElement).value = tile?.area ?? '';
   (editor.elements.namedItem('category') as HTMLSelectElement).value = tile?.category ?? '';
   document.querySelector('[data-editor-title]')!.textContent = tile ? `Edit ${tile.sku}` : 'New SKU';
-  photos = (tile?.photos ?? []).map((id, i) => ({ id, name: `Photo ${i + 1}` }));
+  photos = (tile?.photos ?? [])
+    .filter((id) => tile?.media[id])
+    .map((id, i) => ({ id, name: `Photo ${i + 1}`, ...tile!.media[id] }));
   combinations.replaceChildren();
   renderTray(tile?.cover ?? null);
   for (const combination of tile?.combinations ?? []) addCombination(combination);
@@ -153,35 +152,40 @@ function canLeave() {
   return !dirty || window.confirm('Leave this SKU without saving your changes?');
 }
 
-async function enterWorkspace() {
-  const list = await tileRequest<StaffTile[]>('staff');
-  inventory = list;
-  login.hidden = true;
-  signout.hidden = false;
-  workspace.hidden = false;
-  open(null);
+async function putFile(url: string, photo: Blob) {
+  const response = await fetch(url, { method: 'PUT', body: photo, headers: { 'Content-Type': 'image/jpeg' } })
+    .catch(() => null);
+  if (!response?.ok) throw new Error('The photo could not be uploaded. Check the connection and try again.');
 }
 
-async function upload(master: Blob, display: Blob) {
-  const body = new FormData();
-  body.set('master', master, 'master.jpg');
-  body.set('display', display, 'photo.jpg');
-  return tileRequest<{ id: string }>('upload', { data: body });
+/**
+ * Uploads a photo straight to storage: the API signs the upload links, the browser sends the
+ * files, then the API checks them. A recrop (`from`) sends only the new display copy.
+ */
+async function storePhoto(display: PreparedPhoto, master?: Blob, from?: string): Promise<StaffPhoto & { id: string }> {
+  const { id, upload } = await apiRequest<{ id: string; upload: { display: string; master?: string } }>(
+    'tiles', 'photo-start', { width: display.width, height: display.height, from },
+  );
+  await Promise.all([
+    putFile(upload.display, display.blob),
+    master && upload.master ? putFile(upload.master, master) : null,
+  ]);
+  return apiRequest('tiles', 'photo-finish', { id });
 }
 
-let cropping: { id: string; source: Blob; url: string } | null = null;
+let cropping: { photo: TrayPhoto; source: Blob; url: string } | null = null;
 
 function cropValues() {
   const [left, top, right, bottom] = cropSliders.map((input) => input.valueAsNumber);
   return { x: left, y: top, width: 100 - left - right, height: 100 - top - bottom };
 }
 
-function openCrop(id: string) {
+function openCrop(photo: TrayPhoto) {
   void work(async () => {
-    const response = await fetch(tilePhotoUrl(id, true));
-    if (!response.ok) throw new Error('This photo could not be opened. Try again.');
+    const response = await fetch(photo.master).catch(() => null);
+    if (!response?.ok) throw new Error('This photo could not be opened. Try again.');
     const source = await response.blob();
-    cropping = { id, source, url: URL.createObjectURL(source) };
+    cropping = { photo, source, url: URL.createObjectURL(source) };
     cropImage.src = cropping.url;
     cropDialog.returnValue = 'cancel';
     cropSliders.forEach((slider) => { slider.value = '0'; slider.max = '80'; });
@@ -201,22 +205,25 @@ for (const [index, slider] of cropSliders.entries()) {
 
 cropDialog.addEventListener('close', () => {
   if (!cropping) return;
-  const { id, source, url } = cropping;
+  const { photo, source, url } = cropping;
   URL.revokeObjectURL(url);
   cropping = null;
   if (cropDialog.returnValue !== 'apply') return;
   const crop = cropValues();
   void work(async () => {
+    report('Saving the crop…');
     const display = await compressTilePhoto(source, 650000, 1600, crop);
-    const result = await upload(source, display);
+    const result = await storePhoto(display, undefined, photo.id);
     const previousCover = coverId();
-    for (const item of photos) if (item.id === id) item.id = result.id;
+    const oldId = photo.id;
     for (const select of combinations.querySelectorAll<HTMLSelectElement>('[data-combination-photo]')) {
-      if (select.value !== id) continue;
+      if (select.value !== oldId) continue;
       select.add(new Option('Edited photo', result.id));
       select.value = result.id;
     }
-    renderTray(previousCover === id ? result.id : previousCover);
+    // The cropped copy takes the old one's place in the tray (same object, new id and files).
+    Object.assign(photo, result);
+    renderTray(previousCover === oldId ? result.id : previousCover);
     dirty = true;
     report('Crop applied. Save or publish to keep it.');
   });
@@ -235,14 +242,14 @@ fileInput.addEventListener('change', () => {
     const existingCover = coverId();
     const failed: string[] = [];
     for (const [i, file] of files.entries()) {
-      report(`Preparing photo ${i + 1} of ${files.length}…`);
+      report(`Uploading photo ${i + 1} of ${files.length}…`);
       try {
         const master = await compressTilePhoto(file, 1200000, 2400);
-        const display = await compressTilePhoto(master, 650000, 1600);
-        const { id } = await upload(master, display);
-        photos.push({ id, name: file.name });
+        const display = await compressTilePhoto(master.blob, 650000, 1600);
+        photos.push({ ...(await storePhoto(display, master.blob)), name: file.name });
         dirty = true;
-      } catch {
+      } catch (error) {
+        if (handleSignedOut(error)) break;
         failed.push(file.name);
       }
     }
@@ -271,7 +278,7 @@ editor.addEventListener('submit', (event) => {
     category: form.get('category'), photos: photos.map(({ id }) => id), cover: coverId(),
     combinations: variants, publish: shouldPublish };
   void work(async () => {
-    remember(await tileRequest<StaffTile>('save', { data }));
+    remember(await apiRequest<StaffTile>('tiles', 'save', data));
     report(shouldPublish ? 'Published. This SKU is live.' : 'Draft saved.');
   });
 });
@@ -280,7 +287,7 @@ archive.addEventListener('click', () => {
   if (!selected || !canLeave()) return;
   const { id, version, archived } = selected;
   void work(async () => {
-    remember(await tileRequest<StaffTile>('archive', { data: { id, version, archived: !archived } }));
+    remember(await apiRequest<StaffTile>('tiles', 'archive', { id, version, archived: !archived }));
     report(archived ? 'This SKU is live again.' : 'This SKU was archived.');
   });
 });
@@ -289,34 +296,15 @@ document.querySelector('[data-add-combination]')!.addEventListener('click', () =
 add.addEventListener('click', () => {
   if (canLeave()) { open(null); report(''); sku.focus(); }
 });
-signout.addEventListener('click', () => {
-  if (!canLeave()) return;
-  void work(async () => {
-    await tileRequest('signout', { data: {} });
-    dirty = false;
-    workspace.hidden = true;
-    signout.hidden = true;
-    login.hidden = false;
-    report('Signed out.');
-  });
-});
-login.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const data = Object.fromEntries(new FormData(login));
-  void work(async () => {
-    await tileRequest('signin', { data });
-    login.reset();
-    await enterWorkspace();
-    report('');
-  });
-});
 
-window.addEventListener('beforeunload', (event) => { if (dirty) event.preventDefault(); });
-void work(async () => {
-  try {
-    const { staff } = await tileRequest<{ staff: string | null }>('session');
-    if (staff) await enterWorkspace();
-  } finally {
-    login.hidden = !workspace.hidden;
-  }
+confirmBeforeSignOut(() => {
+  if (!canLeave()) return false;
+  dirty = false;
+  return true;
 });
+window.addEventListener('beforeunload', (event) => { if (dirty) event.preventDefault(); });
+
+void signedIn.then(() => work(async () => {
+  inventory = await apiRequest<StaffTile[]>('tiles', 'staff');
+  open(null);
+}));

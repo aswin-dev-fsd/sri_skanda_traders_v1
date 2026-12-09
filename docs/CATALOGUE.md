@@ -1,6 +1,6 @@
 # Updating the catalogue
 
-Use [the tile backend](../backend/README.md) for showroom SKU uploads. The instructions below cover the build-time catalogue. Paths beginning with `src/` are relative to the `frontend/` directory.
+Showroom tile SKUs are uploaded in the admin panel at `/admin/tiles` (setup: [catalogue backend](../backend/README.md)). The instructions below cover the build-time catalogue. Paths beginning with `src/` are relative to the `frontend/` directory.
 
 All products live as YAML files in `src/content/`. The schema is in `src/content.config.ts`; every allowed filter value is in `src/config/catalogue.ts` (spaces in `src/config/site.ts`). A wrong value fails `npm run build` with a message naming the file and field.
 

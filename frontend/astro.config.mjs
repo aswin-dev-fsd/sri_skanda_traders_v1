@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import { tileApiMiddleware } from '../backend/local.mjs';
+import { apiMiddleware } from '../backend/local.mjs';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
@@ -10,8 +10,12 @@ export default defineConfig({
   build: {
     format: 'file',
   },
+  // The tile editor moved into the admin panel (task 18).
+  redirects: {
+    '/staff/tiles': '/admin/tiles',
+  },
   vite: {
-    plugins: [tileApiMiddleware()],
+    plugins: [apiMiddleware()],
     build: {
       // The 3D visualizer's script bundles three.js (about 645 kB minified, 135 kB over the
       // wire). Every other page stays far below this, so a warning still means something.

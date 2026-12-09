@@ -1,0 +1,61 @@
+---
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '@/styles/global.css';
+import '@/styles/admin.css';
+import { business } from '@/config/site';
+
+interface Props {
+  title: string;
+  /** The admin section this page belongs to, marked in the nav. */
+  current?: 'tiles';
+}
+const { title, current } = Astro.props;
+const sections = [{ id: 'tiles', label: 'Tile SKUs', href: '/admin/tiles' }];
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title} | Admin | {business.name}</title>
+  </head>
+  <body>
+    <header class="admin-bar">
+      <div class="admin-wrap bar-inner">
+        <a class="admin-brand" href="/admin">{business.name} <span>Admin</span></a>
+        <nav aria-label="Admin sections" data-admin-nav hidden>
+          {sections.map((section) => (
+            <a href={section.href} aria-current={section.id === current ? 'page' : undefined}>{section.label}</a>
+          ))}
+          <a href="/" target="_blank" rel="noopener">View site</a>
+        </nav>
+        <div class="admin-user" data-admin-user hidden>
+          <span data-admin-name></span>
+          <button type="button" data-signout>Sign out</button>
+        </div>
+      </div>
+    </header>
+    <main class="admin-wrap admin-main">
+      <p role="status" class="admin-message" data-message></p>
+      <section class="admin-signin" data-admin-signin hidden aria-labelledby="admin-signin-title">
+        <h1 id="admin-signin-title">Sign in</h1>
+        <p>For {business.name} staff. Ask the developer for an account or a new password.</p>
+        <form class="admin-login" data-login>
+          <label>Username <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required /></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+          <button class="admin-primary">Sign in</button>
+        </form>
+      </section>
+      <div data-admin-content hidden>
+        <slot />
+      </div>
+    </main>
+    <script>
+      import '@/scripts/admin-session';
+    </script>
+  </body>
+</html>

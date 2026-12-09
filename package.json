@@ -13,9 +13,11 @@
     "check:launch": "node frontend/scripts/check-launch.mjs --strict",
     "preview": "node --env-file-if-exists=.env node_modules/astro/bin/astro.mjs preview --root frontend",
     "db:init": "node --env-file-if-exists=.env backend/init-db.mjs",
+    "db:migrate-photos": "node --env-file-if-exists=.env backend/migrate-photos.mjs",
+    "admin:user": "node --env-file-if-exists=.env backend/users.mjs",
     "astro": "astro --root frontend",
     "test": "playwright test --config frontend/playwright.config.ts",
-    "test:backend": "node --test backend/tiles.test.mjs",
+    "test:backend": "node --test \"backend/*.test.mjs\"",
     "test:unit": "playwright test --config frontend/playwright.config.ts --project=unit"
   },
   "dependencies": {

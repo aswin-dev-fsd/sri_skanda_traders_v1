@@ -1,6 +1,6 @@
 # Deploying to Vercel
 
-Vercel builds the Astro frontend from GitHub and runs the tile API as a Node.js Function.
+Vercel builds the Astro frontend from GitHub and runs the catalogue API (`api/admin.mjs`, `api/tiles.mjs`) as Node.js Functions. Production moves to AWS later (task 22).
 
 | Branch / event | Vercel environment | URL |
 |---|---|---|
@@ -22,9 +22,9 @@ Vercel builds the Astro frontend from GitHub and runs the tile API as a Node.js 
    | Install Command | `npm install` |
    | Node.js Version | 24.x (also pinned in `package.json` → `engines`) |
 
-4. Set the tile API variables when connecting Neon. Follow the [backend setup](../backend/README.md), then click **Deploy**.
+4. Set the database, session and storage variables listed in the [backend setup](../backend/README.md), then click **Deploy**. Add the deployed address to the storage bucket's CORS policy so the admin panel can upload photos.
 
-The Astro frontend uses `output: 'static'`. Vercel discovers `api/tiles.mjs` at the repository root.
+The Astro frontend uses `output: 'static'`. Vercel discovers `api/admin.mjs` and `api/tiles.mjs` at the repository root.
 
 ## 2. Day-to-day
 

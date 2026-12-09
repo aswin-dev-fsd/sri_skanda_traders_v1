@@ -1,0 +1,98 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import { tileCategories, tileFinishes } from '@/config/catalogue';
+import { spaces } from '@/config/site';
+---
+<AdminLayout title="Tile SKUs" current="tiles">
+  <h1>Tile SKUs</h1>
+  <div class="admin-workspace" data-workspace>
+    <aside aria-label="Saved SKUs" class="admin-inventory">
+      <div class="admin-inventory-head"><h2>Saved SKUs</h2><button type="button" data-new>New SKU</button></div>
+      <p data-empty>No SKUs saved yet.</p>
+      <ul data-rows></ul>
+    </aside>
+
+    <form data-editor class="admin-editor">
+      <h2 data-editor-title>New SKU</h2>
+      <fieldset data-fields>
+        <div class="admin-fields">
+          <label>SKU ID <input name="sku" maxlength="64" autocapitalize="characters" required /></label>
+          <label>Area <select name="area" required>
+            <option value="">Choose an area</option>
+            {spaces.map((area) => <option value={area.slug}>{area.slug === 'living-room' ? 'Hall / Living room' : area.name}</option>)}
+          </select></label>
+          <label>Category <select name="category" required>
+            <option value="">Choose a category</option>
+            {tileCategories.map((category) => <option value={category.value}>{category.label}</option>)}
+          </select></label>
+        </div>
+
+        <section class="admin-photo-section" aria-labelledby="photos-title">
+          <div class="admin-photo-head">
+            <div><h3 id="photos-title">Photos</h3><p>Choose a main photo for this SKU. The other photos go in its gallery.</p></div>
+            <label class="admin-file">Add photos
+              <input type="file" accept="image/jpeg,image/png,image/webp" multiple data-files />
+            </label>
+          </div>
+          <div class="admin-tray" data-tray></div>
+        </section>
+
+        <details class="admin-combinations">
+          <summary>Size and finish combinations <span>(optional)</span></summary>
+          <div data-combinations></div>
+          <button type="button" data-add-combination>Add combination</button>
+        </details>
+      </fieldset>
+
+      <div class="admin-actions">
+        <button type="submit" data-save>Save draft</button>
+        <button type="submit" class="admin-primary" data-publish>Publish</button>
+        <button type="button" data-archive hidden>Archive SKU</button>
+      </div>
+    </form>
+  </div>
+
+  <dialog data-crop class="admin-crop" aria-labelledby="tile-crop-title">
+    <form method="dialog">
+      <h2 id="tile-crop-title">Crop photo</h2>
+      <div class="admin-crop-image"><img alt="Photo to crop" /><span aria-hidden="true"></span></div>
+      <div class="admin-crop-sliders">
+        <label>Left <input type="range" min="0" max="80" value="0" /></label>
+        <label>Top <input type="range" min="0" max="80" value="0" /></label>
+        <label>Right <input type="range" min="0" max="80" value="0" /></label>
+        <label>Bottom <input type="range" min="0" max="80" value="0" /></label>
+      </div>
+      <div class="admin-actions">
+        <button value="cancel">Cancel</button>
+        <button value="apply" class="admin-primary">Apply crop</button>
+      </div>
+    </form>
+  </dialog>
+  <template data-photo-template>
+    <figure>
+      <img alt="" width="180" height="130" />
+      <figcaption></figcaption>
+      <div class="admin-photo-actions">
+        <label><input type="radio" name="photo-cover" /> Main photo</label>
+        <button type="button" data-crop-photo>Crop</button>
+        <button type="button" data-remove-photo>Remove</button>
+      </div>
+    </figure>
+  </template>
+  <template data-combination-template>
+    <div class="admin-combo">
+      <label>Size (mm) <input type="text" placeholder="600x1200" required /></label>
+      <label>Finish
+        <select data-finish required>
+          <option value="">Choose a finish</option>
+          {tileFinishes.map((finish) => <option value={finish.value}>{finish.label}</option>)}
+        </select>
+      </label>
+      <label>Photo <select data-combination-photo></select></label>
+      <button type="button" data-remove-combination>Remove</button>
+    </div>
+  </template>
+  <script>
+    import '@/scripts/admin-tiles';
+  </script>
+</AdminLayout>

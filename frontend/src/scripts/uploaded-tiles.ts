@@ -1,6 +1,6 @@
 import { spaces } from '@/config/site';
 import { tileCategories, tileFinishes } from '@/config/catalogue';
-import { tileDetailsUrl, tilePhotoUrl, tileRequest, type UploadedTile } from '@/lib/tile-uploads';
+import { fetchCatalogue, tileDetailsUrl, type UploadedTile } from '@/lib/tile-uploads';
 
 function description(tile: UploadedTile) {
   const area = spaces.find(({ slug }) => slug === tile.area)?.name;
@@ -8,9 +8,9 @@ function description(tile: UploadedTile) {
   return [area, category].filter(Boolean).join(' · ');
 }
 
-function cover(photo: string, alt: string) {
+function cover(src: string, alt: string) {
   const image = document.createElement('img');
-  image.src = tilePhotoUrl(photo);
+  image.src = src;
   image.alt = alt;
   image.loading = 'lazy';
   return image;
@@ -20,7 +20,7 @@ function card(tile: UploadedTile) {
   const link = document.createElement('a');
   link.className = 'uploaded-card';
   link.href = tileDetailsUrl(tile.sku);
-  if (tile.cover) link.append(cover(tile.cover, ''));
+  if (tile.cover && tile.media[tile.cover]) link.append(cover(tile.media[tile.cover], ''));
   const name = document.createElement('strong');
   name.textContent = tile.sku;
   const meta = document.createElement('small');
@@ -32,20 +32,20 @@ function card(tile: UploadedTile) {
 function showcase(tile: UploadedTile, contact: string) {
   const detail = document.createElement('article');
   detail.className = 'uploaded-showcase';
-  const image = cover(tile.cover ?? tile.photos[0], `Tile ${tile.sku}`);
+  const image = cover(tile.media[tile.cover ?? tile.photos[0]] ?? '', `Tile ${tile.sku}`);
   image.loading = 'eager';
   const gallery = document.createElement('div');
   gallery.className = 'uploaded-photo-options';
   const buttons = new Map<string, HTMLButtonElement>();
   const showPhoto = (id: string) => {
-    image.src = tilePhotoUrl(id);
+    image.src = tile.media[id] ?? image.src;
     for (const [photo, button] of buttons) button.setAttribute('aria-pressed', String(photo === id));
   };
   tile.photos.forEach((id, index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-label', `View photo ${index + 1}`);
-    button.append(cover(id, ''));
+    button.append(cover(tile.media[id] ?? '', ''));
     button.addEventListener('click', () => showPhoto(id));
     buttons.set(id, button);
     gallery.append(button);
@@ -87,8 +87,7 @@ async function show(section: HTMLElement) {
   const grid = section.querySelector<HTMLElement>('[data-uploaded-grid]')!;
   const title = section.querySelector('h1, h2')!;
   try {
-    const request = sku ? `catalogue&sku=${encodeURIComponent(sku)}` : 'catalogue';
-    const tiles = await tileRequest<UploadedTile[]>(request);
+    const tiles = await fetchCatalogue(sku ?? undefined);
     if (sku) {
       const [tile] = tiles;
       title.textContent = tile.sku;

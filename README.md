@@ -2,7 +2,7 @@
 
 Website for Sri Skanda Traders, a tiles, granite and bathware showroom in Sulur, Coimbatore. Customers browse collections, try tiles in a 3D visualizer, save a shortlist ("My Selection") and send it as one enquiry over WhatsApp. The same site runs on a tablet inside the showroom.
 
-The Astro site lives in `frontend/`. The tile API and Neon schema live in `backend/`. Vercel deploys both from the repository root.
+The Astro site lives in `frontend/`. The catalogue API, admin users and database schema live in `backend/`. Vercel deploys both from the repository root (production moves to AWS later; see `docs/DECISIONS.md`).
 
 ## Setup
 
@@ -16,7 +16,7 @@ npm run build:launch  # launch build: fails while placeholders or temporary imag
 npm test              # unit, flow and accessibility tests (see docs/TESTING.md)
 ```
 
-Staff upload and publish SKUs at `/staff/tiles`. See [backend setup](backend/README.md) to connect Neon and create staff accounts.
+Staff sign in to the admin panel at `/admin` to upload and publish tile SKUs. See [backend setup](backend/README.md) to connect Neon and photo storage and to add admin users.
 
 Business details (phone, WhatsApp, address, hours) and feature flags live in `frontend/src/config/site.ts`. Design tokens live in `frontend/src/styles/tokens.css`.
 

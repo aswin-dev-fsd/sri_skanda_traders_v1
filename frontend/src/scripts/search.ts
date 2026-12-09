@@ -5,7 +5,7 @@
  */
 import Fuse from 'fuse.js';
 import type { SearchEntry } from '@/pages/search-index.json';
-import { tileDetailsUrl, tileRequest, type UploadedTile } from '@/lib/tile-uploads';
+import { fetchCatalogue, tileDetailsUrl } from '@/lib/tile-uploads';
 
 const GROUPS: { type: SearchEntry['type']; label: string; max: number }[] = [
   { type: 'collection', label: 'Collections', max: 4 },
@@ -23,7 +23,7 @@ function index(): Promise<Fuse<SearchEntry>> {
   if (fuse) return Promise.resolve(fuse);
   loading ??= Promise.all([
     fetch('/search-index.json').then((r) => r.json() as Promise<SearchEntry[]>),
-    tileRequest<UploadedTile[]>('catalogue').catch(() => []),
+    fetchCatalogue().catch(() => []),
   ])
     .then(([staticEntries, tiles]) => {
       const entries: SearchEntry[] = tiles.map((tile) => ({
